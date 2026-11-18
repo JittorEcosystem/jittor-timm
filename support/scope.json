@@ -177,8 +177,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：onnx_export.py 走到 timm.utils.onnx.onnx_export 后执行 import onnx，环境未安装 onnx（ModuleNotFoundError）；onnx_validate.py 另需 onnxruntime。",
-            "en": "Measured on an RTX 4090: onnx_export.py reaches timm.utils.onnx.onnx_export and runs import onnx, which is not installed here (ModuleNotFoundError); onnx_validate.py additionally needs onnxruntime."
+            "zh": "RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。",
+            "en": "Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason."
           }
         },
         "rocm": {
@@ -208,8 +208,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：onnx_export.py 走到 timm.utils.onnx.onnx_export 后执行 import onnx，环境未安装 onnx（ModuleNotFoundError）；onnx_validate.py 另需 onnxruntime。",
-            "en": "Measured on an RTX 4090: onnx_export.py reaches timm.utils.onnx.onnx_export and runs import onnx, which is not installed here (ModuleNotFoundError); onnx_validate.py additionally needs onnxruntime."
+            "zh": "RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。",
+            "en": "Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason."
           }
         },
         "rocm": {

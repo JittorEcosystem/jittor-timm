@@ -33,7 +33,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：train.py 与 benchmark.py 在导入 timm.optim 时执行 from torch.optim.optimizer import Optimizer, required，jittor-compat 的 torch.optim.optimizer 未提供 required（ImportError）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -46,7 +46,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 已验证 | official suite validate.py |
+
+证据：`support/results.json` 的 `validate:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -59,7 +61,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 已验证 | official suite inference.py |
+
+证据：`support/results.json` 的 `inference:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -72,7 +76,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：train.py 与 benchmark.py 在导入 timm.optim 时执行 from torch.optim.optimizer import Optimizer, required，jittor-compat 的 torch.optim.optimizer 未提供 required（ImportError）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -98,7 +102,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：onnx_export.py 走到 timm.utils.onnx.onnx_export 后执行 import onnx，环境未安装 onnx（ModuleNotFoundError）；onnx_validate.py 另需 onnxruntime。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -111,7 +115,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：onnx_export.py 走到 timm.utils.onnx.onnx_export 后执行 import onnx，环境未安装 onnx（ModuleNotFoundError）；onnx_validate.py 另需 onnxruntime。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -137,7 +141,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 已验证 | official suite clean_checkpoint.py |
+
+证据：`support/results.json` 的 `clean-checkpoint:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -150,7 +156,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 已验证 | official suite class_weights.py |
+
+证据：`support/results.json` 的 `class-weights:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 

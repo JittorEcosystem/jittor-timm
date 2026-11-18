@@ -102,7 +102,7 @@ Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-imag
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: onnx_export.py reaches timm.utils.onnx.onnx_export and runs import onnx, which is not installed here (ModuleNotFoundError); onnx_validate.py additionally needs onnxruntime. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -115,7 +115,7 @@ Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-im
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: onnx_export.py reaches timm.utils.onnx.onnx_export and runs import onnx, which is not installed here (ModuleNotFoundError); onnx_validate.py additionally needs onnxruntime. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 

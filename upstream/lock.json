@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "package": "timm",
+  "repository": "https://github.com/huggingface/pytorch-image-models",
+  "version": "v1.0.31",
+  "commit": "d90ea08620e684ade06b61bed382bb4f42767b1d",
+  "snapshot": false,
+  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+}

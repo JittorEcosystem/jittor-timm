@@ -1,44 +1,10 @@
 {
-  "schema_version": 1,
-  "tasks": [
-    {
-      "id": "unit-tests",
-      "zh": {
-        "id": "unit-tests",
-        "name": "主机契约（pin / 文档生成 / 打包）",
-        "state": "已验证"
-      },
-      "en": {
-        "id": "unit-tests",
-        "name": "Host contracts (pin / documentation generation / packaging)",
-        "state": "verified"
-      }
-    },
-    {
-      "id": "models",
-      "zh": {
-        "id": "models",
-        "name": "模型构建与前向",
-        "state": "未验证"
-      },
-      "en": {
-        "id": "models",
-        "name": "Model construction and forward",
-        "state": "unverified"
-      }
-    },
-    {
-      "id": "layers",
-      "zh": {
-        "id": "layers",
-        "name": "层与层组合",
-        "state": "未验证"
-      },
-      "en": {
-        "id": "layers",
-        "name": "Layers and layer blocks",
-        "state": "unverified"
-      }
-    }
-  ]
+  "examples/models.py": {
+    "zh": "模型构建与前向",
+    "en": "Model construction and forward"
+  },
+  "examples/layers.py": {
+    "zh": "层与层组合",
+    "en": "Layers and layer blocks"
+  }
 }

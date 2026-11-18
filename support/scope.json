@@ -4,19 +4,21 @@
   "in_scope": [
     "the pinned timm checkout (d90ea08620e684ade06b61bed382bb4f42767b1d)",
     "A broad model zoo that exercises conv/attention/norm operator combinations in one sweep",
+    "the official upstream examples at that commit",
     "the declared support boundary and validation state"
   ],
   "out_of_scope": [
-    "modifying the upstream checkout",
+    "modifying or copying the upstream checkout",
     "device support claims without a recorded run",
     "ROCm"
   ],
   "cases": [
     {
-      "id": "models",
+      "id": "train",
+      "example": "train.py",
       "title": {
-        "zh": "模型构建与前向",
-        "en": "Model construction and forward"
+        "zh": "模型训练",
+        "en": "Model training"
       },
       "official_paths": [],
       "backends": {
@@ -39,10 +41,38 @@
       }
     },
     {
-      "id": "layers",
+      "id": "validate",
+      "example": "validate.py",
       "title": {
-        "zh": "层与层组合",
-        "en": "Layers and layer blocks"
+        "zh": "模型验证",
+        "en": "Model validation"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "inference",
+      "example": "inference.py",
+      "title": {
+        "zh": "模型推理",
+        "en": "Model inference"
       },
       "official_paths": [],
       "backends": {

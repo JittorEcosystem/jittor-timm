@@ -1,10 +1,14 @@
 {
-  "examples/models.py": {
-    "zh": "模型构建与前向",
-    "en": "Model construction and forward"
+  "train.py": {
+    "zh": "模型训练",
+    "en": "Model training"
   },
-  "examples/layers.py": {
-    "zh": "层与层组合",
-    "en": "Layers and layer blocks"
+  "validate.py": {
+    "zh": "模型验证",
+    "en": "Model validation"
+  },
+  "inference.py": {
+    "zh": "模型推理",
+    "en": "Model inference"
   }
 }

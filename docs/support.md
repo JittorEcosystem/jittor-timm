@@ -7,5 +7,6 @@
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
 | [单测](testing.md) | 已验证 | 未验证 | 未验证 | 未验证 |
-| [模型构建与前向](../examples/models.py) | 未验证 | 未验证 | 不适用 | 未验证 |
-| [层与层组合](../examples/layers.py) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [模型训练](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/train.py) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [模型验证](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/validate.py) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [模型推理](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/inference.py) | 未验证 | 未验证 | 不适用 | 未验证 |

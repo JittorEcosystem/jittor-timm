@@ -10,7 +10,7 @@ Rendered from the same scope and evidence as the support table; every task has a
 
 ## Unit tests
 
-Recorded host: 8 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, example parsing and packaging only; no device acceptance.
+Recorded host: 7 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream example inventory and packaging only; no device acceptance.
 
 | Device | Result |
 | --- | --- |
@@ -19,11 +19,11 @@ Recorded host: 8 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the
 | AMD / ROCm | Unverified |
 | Ascend | Unverified |
 
-<a id="models"></a>
+<a id="train"></a>
 
-## Model construction and forward
+## Model training
 
-Example: [`examples/models.py`](../examples/models.py)
+Upstream example: [`train.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/train.py)
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
@@ -32,11 +32,24 @@ Example: [`examples/models.py`](../examples/models.py)
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
-<a id="layers"></a>
+<a id="validate"></a>
 
-## Layers and layer blocks
+## Model validation
 
-Example: [`examples/layers.py`](../examples/layers.py)
+Upstream example: [`validate.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/validate.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="inference"></a>
+
+## Model inference
+
+Upstream example: [`inference.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/inference.py)
 
 | Device | Result | Uncovered |
 | --- | --- | --- |

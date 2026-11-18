@@ -5,5 +5,10 @@
   "version": "v1.0.31",
   "commit": "d90ea08620e684ade06b61bed382bb4f42767b1d",
   "snapshot": false,
-  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+  "examples": {
+    "train.py": "file",
+    "validate.py": "file",
+    "inference.py": "file"
+  },
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
 }

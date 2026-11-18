@@ -6,5 +6,103 @@
     "command": "python tools/run_host_tests.py"
   },
   "official_runs": {},
-  "suites": {}
+  "suites": {
+    "smoke:ascend": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "tests/test_factory.py"
+        ]
+      },
+      "command": [
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/timm-smoke.json.junit.xml",
+        "tests/test_factory.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[resnet18-expected0]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[resnet18.a1_in1k-expected1]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[hf-hub:timm/resnet18.a1_in1k-expected2]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[hf_hub:timm/resnet18.a1_in1k-expected3]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[HF-HUB:timm/resnet18.a1_in1k-expected4]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[hf-hub:timm/resnet18.a1_in1k@main-expected5]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[hf_hub:user/my_hf_hub_model-expected6]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:/path/to/model-expected7]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:./rel/path-expected8]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:~/models/my_model-expected9]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:C:\\\\models\\\\my_model-expected10]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:C:\\\\##hf-repos\\\\wd-swinv2-tagger-v3-expected11]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:/models/model#1-expected12]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:/models/model?v2-expected13]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir://server/share/model-expected14]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:\\\\\\\\server\\\\share\\\\model-expected15]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:\\\\\\\\?\\\\C:\\\\very\\\\long\\\\path\\\\model-expected16]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\model-expected17]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:\\\\\\\\.\\\\C:\\\\model-expected18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:C:model\\\\rel-expected19]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name[local-dir:C:\\\\dir\\\\model:stream-expected20]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[/models/resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[./models/resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[C:\\\\models\\\\resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[C:models\\\\resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[C:resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[\\\\\\\\?\\\\C:\\\\very\\\\long\\\\path\\\\resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[\\\\\\\\?\\\\UNC\\\\server\\\\share\\\\resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[\\\\\\\\.\\\\C:\\\\resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[\\\\\\\\?\\\\Volume{GUID}\\\\resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[\\\\\\\\server\\\\share\\\\resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[timm/resnet50.a1_in1k]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[timm/resnet50.a1k]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[facebook/dinov2-base]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_no_prefix[models/my_model]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_invalid[not-a-source:resnet18]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_invalid[local-dir:]",
+        "upstream.snapshot.tests.test_factory::test_parse_model_name_invalid[hf-hub:]",
+        "upstream.snapshot.tests.test_factory::test_safe_model_name",
+        "upstream.snapshot.tests.test_factory::test_list_models_filter_types[False]",
+        "upstream.snapshot.tests.test_factory::test_list_models_filter_types[True]",
+        "upstream.snapshot.tests.test_factory::test_list_pretrained_exclude_filters_str",
+        "upstream.snapshot.tests.test_factory::test_unknown_module_lookup_no_side_effects",
+        "upstream.snapshot.tests.test_factory::test_get_arch_pretrained_cfgs_returns_copies",
+        "upstream.snapshot.tests.test_factory::test_register_model_overwrite_clears_stale_entries",
+        "upstream.snapshot.tests.test_factory::test_register_model_overwrite_replaces_pretrained_cfgs",
+        "upstream.snapshot.tests.test_factory::test_register_model_deprecation_transitions",
+        "upstream.snapshot.tests.test_factory::test_list_models_include_tags_no_cfg"
+      ],
+      "failed_nodes": [],
+      "skipped_nodes": [],
+      "upstream_commit": "d90ea08620e684ade06b61bed382bb4f42767b1d",
+      "upstream_version": "v1.0.31",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "timm": "1.0.31"
+      },
+      "recorded_at": "2026-11-18T15:12:27.985720+00:00",
+      "collected": 48,
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "cherry_picks": [
+        {
+          "commit": "local",
+          "summary": "Sampler/Dataset __class_getitem__ and nn.utils.fusion (both present on 2.0-refactor)"
+        }
+      ],
+      "runtime_patch": "2.0.2 wheel + Sampler/Dataset generics + nn.utils.fusion"
+    }
+  }
 }

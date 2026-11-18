@@ -17,7 +17,12 @@
 | CPU | 未验证 |
 | NVIDIA / CUDA | 未验证 |
 | AMD / ROCm | 未验证 |
-| Ascend | 未验证 |
+| Ascend | 已验证 |
+
+**官方套件 / Ascend**
+
+- `smoke`：采集 48、通过 48、失败 0、跳过 0；硬件 Ascend 910B3；commit `d90ea08620e6`
+  运行时：`2.0.2 wheel + Sampler/Dataset generics + nn.utils.fusion`（固定的 2.0.2 构建加上所列提交的兼容修复）
 
 <a id="train"></a>
 

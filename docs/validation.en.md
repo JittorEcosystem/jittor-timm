@@ -57,3 +57,107 @@ Upstream example: [`inference.py`](https://github.com/huggingface/pytorch-image-
 | NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
+
+<a id="benchmark"></a>
+
+## Benchmark
+
+Upstream example: [`benchmark.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/benchmark.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="bulk-runner"></a>
+
+## Bulk runner
+
+Upstream example: [`bulk_runner.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/bulk_runner.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="onnx-export"></a>
+
+## ONNX export
+
+Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_export.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="onnx-validate"></a>
+
+## ONNX validation
+
+Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_validate.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="avg-checkpoints"></a>
+
+## Checkpoint averaging
+
+Upstream example: [`avg_checkpoints.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/avg_checkpoints.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="clean-checkpoint"></a>
+
+## Checkpoint cleaning
+
+Upstream example: [`clean_checkpoint.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/clean_checkpoint.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="class-weights"></a>
+
+## Class weights
+
+Upstream example: [`class_weights.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/class_weights.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="sweep"></a>
+
+## Hyperparameter sweep
+
+Upstream example: [`sweep.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/sweep.py)
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |

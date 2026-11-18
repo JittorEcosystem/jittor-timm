@@ -33,7 +33,7 @@ Upstream example: [`train.py`](https://github.com/huggingface/pytorch-image-mode
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: train.py and benchmark.py import timm.optim, which runs from torch.optim.optimizer import Optimizer, required; jittor-compat's torch.optim.optimizer does not provide required (ImportError). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -46,7 +46,9 @@ Upstream example: [`validate.py`](https://github.com/huggingface/pytorch-image-m
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite validate.py |
+
+Evidence: `validate:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -59,7 +61,9 @@ Upstream example: [`inference.py`](https://github.com/huggingface/pytorch-image-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite inference.py |
+
+Evidence: `inference:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -72,7 +76,7 @@ Upstream example: [`benchmark.py`](https://github.com/huggingface/pytorch-image-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: train.py and benchmark.py import timm.optim, which runs from torch.optim.optimizer import Optimizer, required; jittor-compat's torch.optim.optimizer does not provide required (ImportError). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -98,7 +102,7 @@ Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-imag
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: onnx_export.py reaches timm.utils.onnx.onnx_export and runs import onnx, which is not installed here (ModuleNotFoundError); onnx_validate.py additionally needs onnxruntime. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -111,7 +115,7 @@ Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-im
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: onnx_export.py reaches timm.utils.onnx.onnx_export and runs import onnx, which is not installed here (ModuleNotFoundError); onnx_validate.py additionally needs onnxruntime. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -137,7 +141,9 @@ Upstream example: [`clean_checkpoint.py`](https://github.com/huggingface/pytorch
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite clean_checkpoint.py |
+
+Evidence: `clean-checkpoint:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -150,7 +156,9 @@ Upstream example: [`class_weights.py`](https://github.com/huggingface/pytorch-im
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite class_weights.py |
+
+Evidence: `class-weights:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 

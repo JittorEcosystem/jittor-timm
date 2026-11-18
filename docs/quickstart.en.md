@@ -1,6 +1,6 @@
 # Quickstart
 
-1. Install Jittor `2.0.2` (`46ab3ae961c96ff63f0cc9b0f58155f58bdaafc1`) and enable `jittor.compat` (`JITTOR_TORCH_SHIM=1`);
+1. Install Jittor `2.0.2` (`8fc18f076ab0066c0e9bf980a43b5c397eb1d413`) and enable `jittor.compat` (`JITTOR_TORCH_SHIM=1`);
 2. Check out upstream `https://github.com/huggingface/pytorch-image-models` at the pinned commit `d90ea08620e684ade06b61bed382bb4f42767b1d`;
 3. Confirm the integration with `python examples/minimal.py`, then run the official
    examples inside that checkout as their own documentation says (task list and entry

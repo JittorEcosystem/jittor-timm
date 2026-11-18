@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "timm through Jittor and jittor-compat",
+  "in_scope": [
+    "the pinned timm checkout (d90ea08620e684ade06b61bed382bb4f42767b1d)",
+    "A broad model zoo that exercises conv/attention/norm operator combinations in one sweep",
+    "the declared support boundary and validation state"
+  ],
+  "out_of_scope": [
+    "modifying the upstream checkout",
+    "device support claims without a recorded run",
+    "ROCm"
+  ]
+}

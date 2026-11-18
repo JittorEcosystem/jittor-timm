@@ -21,8 +21,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 **Official suites / Ascend**
 
-- `smoke`: 48 collected, 48 passed, 0 failed, 0 skipped; hardware Ascend 910B3; commit `d90ea08620e6`
-  runtime: `2.0.2 wheel + Sampler/Dataset generics + nn.utils.fusion` (the pinned 2.0.2 build plus the listed compatibility fixes)
+- `smoke`: 48 collected, 48 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `d90ea08620e6`
 
 <a id="train"></a>
 

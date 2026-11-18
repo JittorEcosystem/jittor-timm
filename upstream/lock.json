@@ -4,11 +4,31 @@
   "repository": "https://github.com/huggingface/pytorch-image-models",
   "version": "v1.0.31",
   "commit": "d90ea08620e684ade06b61bed382bb4f42767b1d",
-  "snapshot": false,
+  "snapshot": "selected-tests",
   "examples": {
     "train.py": "file",
     "validate.py": "file",
     "inference.py": "file"
   },
-  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit. This repository vendors no package code and no examples; upstream/snapshot/ keeps only the selected official tests and the licence, each with its SHA-256 in files.",
+  "files": {
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/conftest.py": "94f8e1dcf9de5dd9235470318780c44a05bc933c572989ee14297bd145ca60e4",
+    "tests/test_factory.py": "e8492810dcaec2ec25cf62c06142a033f875b1836901ed58d8fa32defd491399",
+    "tests/test_layers.py": "0b439ff39cde5ffea837216566b7c57038b7c0822761d63de5e5cc362b02b6ac"
+  },
+  "snapshot_root": "upstream/snapshot",
+  "license": {
+    "path": "LICENSE",
+    "source": "LICENSE",
+    "sha256": "71b111620fa32c17a80ccd6db2da759d31a591e497d8b5f382174f59d1b59d49"
+  },
+  "test_suites": {
+    "smoke": [
+      "tests/test_factory.py"
+    ],
+    "layers": [
+      "tests/test_layers.py"
+    ]
+  }
 }

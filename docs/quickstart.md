@@ -1,6 +1,6 @@
 # 安装与使用
 
-1. 按 Jittor 的方式安装 `2.0.2`（`8fc18f076ab0066c0e9bf980a43b5c397eb1d413`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
+1. 按 Jittor 的方式安装 `2.0.2`（`ed06923262e8e04f83401c501e06401f96c67b29`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
 2. 在 `https://github.com/huggingface/pytorch-image-models` 按固定提交 `d90ea08620e684ade06b61bed382bb4f42767b1d` 取上游 checkout；
 3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档
    运行官方示例（任务与入口见[功能与芯片支持](support.md)）；

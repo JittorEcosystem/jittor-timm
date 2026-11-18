@@ -93,6 +93,222 @@
           "status": "unverified"
         }
       }
+    },
+    {
+      "id": "benchmark",
+      "example": "benchmark.py",
+      "title": {
+        "zh": "基准测速",
+        "en": "Benchmark"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "bulk-runner",
+      "example": "bulk_runner.py",
+      "title": {
+        "zh": "批量运行",
+        "en": "Bulk runner"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "onnx-export",
+      "example": "onnx_export.py",
+      "title": {
+        "zh": "ONNX 导出",
+        "en": "ONNX export"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "onnx-validate",
+      "example": "onnx_validate.py",
+      "title": {
+        "zh": "ONNX 验证",
+        "en": "ONNX validation"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "avg-checkpoints",
+      "example": "avg_checkpoints.py",
+      "title": {
+        "zh": "权重平均",
+        "en": "Checkpoint averaging"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "clean-checkpoint",
+      "example": "clean_checkpoint.py",
+      "title": {
+        "zh": "检查点清理",
+        "en": "Checkpoint cleaning"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "class-weights",
+      "example": "class_weights.py",
+      "title": {
+        "zh": "类别权重",
+        "en": "Class weights"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "sweep",
+      "example": "sweep.py",
+      "title": {
+        "zh": "超参扫描",
+        "en": "Hyperparameter sweep"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
     }
   ],
   "upstream_features": []

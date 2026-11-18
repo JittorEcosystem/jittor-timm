@@ -10,5 +10,37 @@
   "inference.py": {
     "zh": "模型推理",
     "en": "Model inference"
+  },
+  "benchmark.py": {
+    "zh": "基准测速",
+    "en": "Benchmark"
+  },
+  "bulk_runner.py": {
+    "zh": "批量运行",
+    "en": "Bulk runner"
+  },
+  "onnx_export.py": {
+    "zh": "ONNX 导出",
+    "en": "ONNX export"
+  },
+  "onnx_validate.py": {
+    "zh": "ONNX 验证",
+    "en": "ONNX validation"
+  },
+  "avg_checkpoints.py": {
+    "zh": "权重平均",
+    "en": "Checkpoint averaging"
+  },
+  "clean_checkpoint.py": {
+    "zh": "检查点清理",
+    "en": "Checkpoint cleaning"
+  },
+  "class_weights.py": {
+    "zh": "类别权重",
+    "en": "Class weights"
+  },
+  "sweep.py": {
+    "zh": "超参扫描",
+    "en": "Hyperparameter sweep"
   }
 }

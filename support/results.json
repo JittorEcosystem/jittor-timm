@@ -330,6 +330,52 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes and real torchvision visible to the shim"
+    },
+    "benchmark:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "benchmark.py",
+      "suites": {
+        "benchmark.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "benchmark.py",
+        "--model",
+        "resnet18",
+        "-b",
+        "4",
+        "--img-size",
+        "224",
+        "--device",
+        "cuda",
+        "--num-warm-iter",
+        "2",
+        "--num-bench-iter",
+        "10",
+        "--bench",
+        "inference"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "benchmark.py::run"
+      ],
+      "upstream_commit": "d90ea08620e684ade06b61bed382bb4f42767b1d",
+      "upstream_version": "v1.0.31",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "timm": "1.0.31"
+      },
+      "recorded_at": "2026-11-19T12:26:42.792844+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured on an RTX 4090 with Jittor's own cuDNN 8.9 and the Jittor/jittor#18190 compat surface; infer 2188.82 samples/sec, 1.783 ms/step"
     }
   },
   "suites": {

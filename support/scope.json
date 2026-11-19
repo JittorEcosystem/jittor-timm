@@ -116,11 +116,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "RTX 4090 实测：本 pin 上 train.py/benchmark.py 在导入 timm.optim 时缺 torch.optim 的 Adadelta/Adamax 等导出；补上 Jittor/jittor#18190 的 compat 声明后，benchmark.py --model resnet18 -b 4 --img-size 224 --device cuda --num-warm-iter 2 --num-bench-iter 10 --bench inference 可跑到 exit 0（infer_step_time 2.841 s、infer_batch_size 4）。PR 合并后即可直接记录为已验证。",
-            "en": "Measured on an RTX 4090: at this pin train.py/benchmark.py stop in timm.optim because torch.optim lacks Adadelta/Adamax and friends; with the compat declarations from Jittor/jittor#18190, benchmark.py --model resnet18 -b 4 --img-size 224 --device cuda --num-warm-iter 2 --num-bench-iter 10 --bench inference runs to exit 0 (infer_step_time 2.841 s, infer_batch_size 4). It can be recorded as verified as soon as that PR lands."
-          }
+          "status": "bounded_pass",
+          "run_id": "benchmark:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite benchmark.py"
         },
         "rocm": {
           "status": "not_applicable",

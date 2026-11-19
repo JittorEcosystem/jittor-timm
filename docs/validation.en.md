@@ -36,7 +36,9 @@ Upstream example: [`train.py`](https://github.com/huggingface/pytorch-image-mode
 
 Evidence: `train:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
+
+Evidence: `example:train:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="validate"></a>
 
@@ -51,7 +53,9 @@ Upstream example: [`validate.py`](https://github.com/huggingface/pytorch-image-m
 
 Evidence: `validate:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm validate.py: official validation loop on the trained checkpoint |
+
+Evidence: `example:validate:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="inference"></a>
 
@@ -66,7 +70,9 @@ Upstream example: [`inference.py`](https://github.com/huggingface/pytorch-image-
 
 Evidence: `inference:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm inference.py: per-image predictions on the validation folder |
+
+Evidence: `example:inference:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="benchmark"></a>
 
@@ -81,7 +87,9 @@ Upstream example: [`benchmark.py`](https://github.com/huggingface/pytorch-image-
 
 Evidence: `benchmark:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm benchmark.py: official inference and train-step benchmark |
+
+Evidence: `example:benchmark:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="bulk-runner"></a>
 
@@ -96,7 +104,9 @@ Upstream example: [`bulk_runner.py`](https://github.com/huggingface/pytorch-imag
 
 Evidence: `bulk-runner:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
+
+Evidence: `example:bulk-runner:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="onnx-export"></a>
 
@@ -109,7 +119,7 @@ Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-imag
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: torch.onnx export is explicitly unsupported by the jittor torch shim (compat/installers/compiler.py onnx_export raises NotImplementedError); torch.onnx.TrainingMode is now present so the example reaches that explicit error. |
 
 <a id="onnx-validate"></a>
 
@@ -122,7 +132,7 @@ Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-im
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Blocked | Measured on Ascend 910B3: onnxruntime 1.32 imports, but this task validates a timm-exported ONNX model and torch.onnx export is unsupported, so no input model can be produced. |
 
 <a id="avg-checkpoints"></a>
 
@@ -137,7 +147,9 @@ Upstream example: [`avg_checkpoints.py`](https://github.com/huggingface/pytorch-
 
 Evidence: `avg-checkpoints:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
+
+Evidence: `example:avg-checkpoints:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="clean-checkpoint"></a>
 
@@ -152,7 +164,9 @@ Upstream example: [`clean_checkpoint.py`](https://github.com/huggingface/pytorch
 
 Evidence: `clean-checkpoint:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
+
+Evidence: `example:clean-checkpoint:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="class-weights"></a>
 
@@ -167,7 +181,9 @@ Upstream example: [`class_weights.py`](https://github.com/huggingface/pytorch-im
 
 Evidence: `class-weights:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |
+
+Evidence: `example:class-weights:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="sweep"></a>
 
@@ -182,4 +198,6 @@ Upstream example: [`sweep.py`](https://github.com/huggingface/pytorch-image-mode
 
 Evidence: `sweep:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
+
+Evidence: `example:sweep:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).

@@ -143,9 +143,7 @@ Upstream example: [`avg_checkpoints.py`](https://github.com/huggingface/pytorch-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite avg_checkpoints.py |
-
-Evidence: `avg-checkpoints:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Not applicable | The upstream script loads checkpoint tensors onto the CPU and averages them there. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
 
@@ -160,9 +158,7 @@ Upstream example: [`clean_checkpoint.py`](https://github.com/huggingface/pytorch
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite clean_checkpoint.py |
-
-Evidence: `clean-checkpoint:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Not applicable | The upstream script loads the checkpoint onto the CPU and resaves the model weights. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
 
@@ -177,9 +173,7 @@ Upstream example: [`class_weights.py`](https://github.com/huggingface/pytorch-im
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite class_weights.py |
-
-Evidence: `class-weights:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Not applicable | The upstream script counts dataset labels and computes class weights on the host. It has no CUDA execution entry point. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |
 

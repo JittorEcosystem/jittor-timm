@@ -143,9 +143,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite avg_checkpoints.py |
-
-证据：`support/results.json` 的 `avg-checkpoints:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 不适用 | 该上游脚本把检查点张量加载到 CPU 并在 CPU 上求平均。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
 
@@ -160,9 +158,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite clean_checkpoint.py |
-
-证据：`support/results.json` 的 `clean-checkpoint:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 不适用 | 该上游脚本将检查点加载到 CPU，仅保留模型权重后重新保存。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
 
@@ -177,9 +173,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite class_weights.py |
-
-证据：`support/results.json` 的 `class-weights:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 不适用 | 该上游脚本在主机上统计数据集标签并计算类别权重，无 CUDA 执行入口。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |
 

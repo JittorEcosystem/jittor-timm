@@ -261,10 +261,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "avg-checkpoints:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite avg_checkpoints.py"
+          "status": "not_applicable",
+          "scope": {
+            "zh": "该上游脚本把检查点张量加载到 CPU 并在 CPU 上求平均。",
+            "en": "The upstream script loads checkpoint tensors onto the CPU and averages them there."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -294,10 +295,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "clean-checkpoint:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite clean_checkpoint.py"
+          "status": "not_applicable",
+          "scope": {
+            "zh": "该上游脚本将检查点加载到 CPU，仅保留模型权重后重新保存。",
+            "en": "The upstream script loads the checkpoint onto the CPU and resaves the model weights."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -327,10 +329,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "class-weights:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite class_weights.py"
+          "status": "not_applicable",
+          "scope": {
+            "zh": "该上游脚本在主机上统计数据集标签并计算类别权重，无 CUDA 执行入口。",
+            "en": "The upstream script counts dataset labels and computes class weights on the host. It has no CUDA execution entry point."
+          }
         },
         "rocm": {
           "status": "not_applicable",

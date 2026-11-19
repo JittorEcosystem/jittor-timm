@@ -32,7 +32,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：train.py 与 benchmark.py 在导入 timm.optim 时执行 from torch.optim.optimizer import Optimizer, required，jittor-compat 的 torch.optim.optimizer 未提供 required（ImportError）。 |
+| NVIDIA / CUDA | 已验证 | official suite train.py |
+
+证据：`support/results.json` 的 `train:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 

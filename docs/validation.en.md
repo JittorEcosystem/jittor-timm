@@ -32,7 +32,9 @@ Upstream example: [`train.py`](https://github.com/huggingface/pytorch-image-mode
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: train.py and benchmark.py import timm.optim, which runs from torch.optim.optimizer import Optimizer, required; jittor-compat's torch.optim.optimizer does not provide required (ImportError). |
+| NVIDIA / CUDA | Verified | official suite train.py |
+
+Evidence: `train:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 

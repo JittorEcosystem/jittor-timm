@@ -26,11 +26,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "RTX 4090 实测：train.py 与 benchmark.py 在导入 timm.optim 时执行 from torch.optim.optimizer import Optimizer, required，jittor-compat 的 torch.optim.optimizer 未提供 required（ImportError）。",
-            "en": "Measured on an RTX 4090: train.py and benchmark.py import timm.optim, which runs from torch.optim.optimizer import Optimizer, required; jittor-compat's torch.optim.optimizer does not provide required (ImportError)."
-          }
+          "status": "bounded_pass",
+          "run_id": "train:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite train.py"
         },
         "rocm": {
           "status": "not_applicable",

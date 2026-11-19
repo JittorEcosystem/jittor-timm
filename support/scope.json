@@ -39,7 +39,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:train:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written"
         }
       }
     },
@@ -69,7 +72,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:validate:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm validate.py: official validation loop on the trained checkpoint"
         }
       }
     },
@@ -99,7 +105,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:inference:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm inference.py: per-image predictions on the validation folder"
         }
       }
     },
@@ -129,7 +138,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:benchmark:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm benchmark.py: official inference and train-step benchmark"
         }
       }
     },
@@ -159,7 +171,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:bulk-runner:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288)"
         }
       }
     },
@@ -190,7 +205,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "Ascend 910B3 实测：torch.onnx 导出在 jittor torch shim 中明确不受支持（compat/installers/compiler.py 的 onnx_export 直接抛 NotImplementedError）；已补上 torch.onnx.TrainingMode，示例可以走到该显式错误。",
+            "en": "Measured on Ascend 910B3: torch.onnx export is explicitly unsupported by the jittor torch shim (compat/installers/compiler.py onnx_export raises NotImplementedError); torch.onnx.TrainingMode is now present so the example reaches that explicit error."
+          }
         }
       }
     },
@@ -221,7 +240,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "Ascend 910B3 实测：onnxruntime 1.32 已可导入，但本任务要验证由 timm 导出的 ONNX 模型，而 torch.onnx 导出不受支持，无法生成输入模型。",
+            "en": "Measured on Ascend 910B3: onnxruntime 1.32 imports, but this task validates a timm-exported ONNX model and torch.onnx export is unsupported, so no input model can be produced."
+          }
         }
       }
     },
@@ -251,7 +274,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:avg-checkpoints:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar"
         }
       }
     },
@@ -281,7 +307,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:clean-checkpoint:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm clean_checkpoint.py: stripped and re-hashed last.pth.tar"
         }
       }
     },
@@ -311,7 +340,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:class-weights:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm class_weights.py: class-frequency weights for the synthetic ImageFolder"
         }
       }
     },
@@ -341,7 +373,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:sweep:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "timm sweep.py: planned and ran the two-trial lr grid, results.csv written"
         }
       }
     }

@@ -36,7 +36,9 @@
 
 证据：`support/results.json` 的 `train:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
+
+证据：`support/results.json` 的 `example:train:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="validate"></a>
 
@@ -51,7 +53,9 @@
 
 证据：`support/results.json` 的 `validate:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm validate.py: official validation loop on the trained checkpoint |
+
+证据：`support/results.json` 的 `example:validate:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="inference"></a>
 
@@ -66,7 +70,9 @@
 
 证据：`support/results.json` 的 `inference:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm inference.py: per-image predictions on the validation folder |
+
+证据：`support/results.json` 的 `example:inference:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="benchmark"></a>
 
@@ -81,7 +87,9 @@
 
 证据：`support/results.json` 的 `benchmark:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm benchmark.py: official inference and train-step benchmark |
+
+证据：`support/results.json` 的 `example:benchmark:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="bulk-runner"></a>
 
@@ -96,7 +104,9 @@
 
 证据：`support/results.json` 的 `bulk-runner:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
+
+证据：`support/results.json` 的 `example:bulk-runner:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="onnx-export"></a>
 
@@ -109,7 +119,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：torch.onnx 导出在 jittor torch shim 中明确不受支持（compat/installers/compiler.py 的 onnx_export 直接抛 NotImplementedError）；已补上 torch.onnx.TrainingMode，示例可以走到该显式错误。 |
 
 <a id="onnx-validate"></a>
 
@@ -122,7 +132,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：onnxruntime 1.32 已可导入，但本任务要验证由 timm 导出的 ONNX 模型，而 torch.onnx 导出不受支持，无法生成输入模型。 |
 
 <a id="avg-checkpoints"></a>
 
@@ -137,7 +147,9 @@
 
 证据：`support/results.json` 的 `avg-checkpoints:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
+
+证据：`support/results.json` 的 `example:avg-checkpoints:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="clean-checkpoint"></a>
 
@@ -152,7 +164,9 @@
 
 证据：`support/results.json` 的 `clean-checkpoint:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
+
+证据：`support/results.json` 的 `example:clean-checkpoint:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="class-weights"></a>
 
@@ -167,7 +181,9 @@
 
 证据：`support/results.json` 的 `class-weights:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |
+
+证据：`support/results.json` 的 `example:class-weights:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="sweep"></a>
 
@@ -182,4 +198,6 @@
 
 证据：`support/results.json` 的 `sweep:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
+
+证据：`support/results.json` 的 `example:sweep:ascend`（`python tools/run_upstream_tests.py` 生成）。

@@ -11,7 +11,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Model validation](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/validate.py) | Unverified | Verified | Not applicable | Unverified |
 | [Model inference](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/inference.py) | Unverified | Verified | Not applicable | Unverified |
 | [Benchmark](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/benchmark.py) | Unverified | Blocked | Not applicable | Unverified |
-| [Bulk runner](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/bulk_runner.py) | Unverified | Unverified | Not applicable | Unverified |
+| [Bulk runner](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/bulk_runner.py) | Unverified | Verified | Not applicable | Unverified |
 | [ONNX export](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_export.py) | Unverified | Blocked | Not applicable | Unverified |
 | [ONNX validation](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_validate.py) | Unverified | Blocked | Not applicable | Unverified |
 | [Checkpoint averaging](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/avg_checkpoints.py) | Unverified | Verified | Not applicable | Unverified |

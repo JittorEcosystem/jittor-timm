@@ -11,7 +11,7 @@
 | [模型验证](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/validate.py) | 未验证 | 已验证 | 不适用 | 未验证 |
 | [模型推理](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/inference.py) | 未验证 | 已验证 | 不适用 | 未验证 |
 | [基准测速](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/benchmark.py) | 未验证 | 阻塞 | 不适用 | 未验证 |
-| [批量运行](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/bulk_runner.py) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [批量运行](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/bulk_runner.py) | 未验证 | 已验证 | 不适用 | 未验证 |
 | [ONNX 导出](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_export.py) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [ONNX 验证](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_validate.py) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [权重平均](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/avg_checkpoints.py) | 未验证 | 已验证 | 不适用 | 未验证 |

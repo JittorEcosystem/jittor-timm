@@ -77,9 +77,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite benchmark.py |
-
-证据：`support/results.json` 的 `benchmark:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | Jittor `0ab80932e` 在 RTX 4090 上完成 ResNet-18 FP32 推理基准，224×224 输入、批大小 4、2 次预热、10 次计时，实测 1320.75 图像/秒，后端回退 0 次。固定 Jittor 版本尚未复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm benchmark.py: official inference and train-step benchmark |
 
@@ -94,9 +92,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite bulk_runner.py |
-
-证据：`support/results.json` 的 `bulk-runner:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | Jittor `0ab80932e` 在 RTX 4090 使用同一个 ResNet-18 检查点完成两条官方验证子进程，输入尺寸分别为 224 和 288。两个子进程均确认 CUDA 分配和零后端回退。固定 Jittor 版本尚未复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
 
@@ -182,9 +178,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite sweep.py |
-
-证据：`support/results.json` 的 `sweep:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | Jittor `0ab80932e` 在 RTX 4090 以合成 ImageFolder 运行一个 ResNet-18 trial，训练一轮并保存检查点。训练子进程确认 CUDA 分配和零后端回退。固定 Jittor 版本尚未复验。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
 

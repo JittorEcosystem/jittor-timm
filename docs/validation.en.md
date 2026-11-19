@@ -77,9 +77,7 @@ Upstream example: [`benchmark.py`](https://github.com/huggingface/pytorch-image-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite benchmark.py |
-
-Evidence: `benchmark:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e`, the RTX 4090 benchmark completed ResNet-18 FP32 inference at 224×224 and batch size 4, using 2 warm-up and 10 timed iterations. It reported 1320.75 images/s and zero backend fallback. The pinned Jittor version still needs a rerun. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm benchmark.py: official inference and train-step benchmark |
 
@@ -94,9 +92,7 @@ Upstream example: [`bulk_runner.py`](https://github.com/huggingface/pytorch-imag
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite bulk_runner.py |
-
-Evidence: `bulk-runner:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e`, the bulk runner executed two official validation subprocesses on an RTX 4090, at image sizes 224 and 288 using the same ResNet-18 checkpoint. Both child runs recorded CUDA allocation and zero backend fallback. The pinned Jittor version still needs a rerun. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
 
@@ -182,9 +178,7 @@ Upstream example: [`sweep.py`](https://github.com/huggingface/pytorch-image-mode
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite sweep.py |
-
-Evidence: `sweep:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | With Jittor `0ab80932e`, one ResNet-18 trial on an RTX 4090 completed one epoch on a synthetic ImageFolder fixture and saved a checkpoint. The training child recorded CUDA allocation and zero backend fallback. The pinned Jittor version still needs a rerun. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
 

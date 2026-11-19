@@ -26,10 +26,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "train:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train.py"
+          "status": "blocked",
+          "scope": {
+            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。",
+            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -59,10 +60,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "validate:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite validate.py"
+          "status": "blocked",
+          "scope": {
+            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。",
+            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -92,10 +94,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "inference:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite inference.py"
+          "status": "blocked",
+          "scope": {
+            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。",
+            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer."
+          }
         },
         "rocm": {
           "status": "not_applicable",

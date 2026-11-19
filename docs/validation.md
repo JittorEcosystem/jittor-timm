@@ -32,9 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train.py |
-
-证据：`support/results.json` 的 `train:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
 
@@ -49,9 +47,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite validate.py |
-
-证据：`support/results.json` 的 `validate:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm validate.py: official validation loop on the trained checkpoint |
 
@@ -66,9 +62,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite inference.py |
-
-证据：`support/results.json` 的 `inference:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm inference.py: per-image predictions on the validation folder |
 

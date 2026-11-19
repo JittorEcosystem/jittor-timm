@@ -4,7 +4,7 @@
 
 与支持表由同一份范围和证据生成，每项任务有固定章节。
 
-[支持范围](support.md) · [测试说明](testing.md)
+[功能与芯片支持](support.md) · [验收与复现方法](testing.md)
 
 <a id="unit-tests"></a>
 
@@ -29,14 +29,14 @@
 
 上游示例: [`train.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/train.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite train.py |
-
-证据：`support/results.json` 的 `train:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
+
+证据：`support/results.json` 的 `train:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:train:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -46,14 +46,14 @@
 
 上游示例: [`validate.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/validate.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite validate.py |
-
-证据：`support/results.json` 的 `validate:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm validate.py: official validation loop on the trained checkpoint |
+
+证据：`support/results.json` 的 `validate:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:validate:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -63,14 +63,14 @@
 
 上游示例: [`inference.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/inference.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite inference.py |
-
-证据：`support/results.json` 的 `inference:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm inference.py: per-image predictions on the validation folder |
+
+证据：`support/results.json` 的 `inference:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:inference:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -80,14 +80,14 @@
 
 上游示例: [`benchmark.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/benchmark.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite benchmark.py |
-
-证据：`support/results.json` 的 `benchmark:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm benchmark.py: official inference and train-step benchmark |
+
+证据：`support/results.json` 的 `benchmark:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:benchmark:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -97,14 +97,14 @@
 
 上游示例: [`bulk_runner.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/bulk_runner.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite bulk_runner.py |
-
-证据：`support/results.json` 的 `bulk-runner:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
+
+证据：`support/results.json` 的 `bulk-runner:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:bulk-runner:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -114,7 +114,7 @@
 
 上游示例: [`onnx_export.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_export.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
@@ -127,7 +127,7 @@
 
 上游示例: [`onnx_validate.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_validate.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
@@ -140,14 +140,14 @@
 
 上游示例: [`avg_checkpoints.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/avg_checkpoints.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite avg_checkpoints.py |
-
-证据：`support/results.json` 的 `avg-checkpoints:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
+
+证据：`support/results.json` 的 `avg-checkpoints:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:avg-checkpoints:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -157,14 +157,14 @@
 
 上游示例: [`clean_checkpoint.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/clean_checkpoint.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite clean_checkpoint.py |
-
-证据：`support/results.json` 的 `clean-checkpoint:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
+
+证据：`support/results.json` 的 `clean-checkpoint:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:clean-checkpoint:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -174,14 +174,14 @@
 
 上游示例: [`class_weights.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/class_weights.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite class_weights.py |
-
-证据：`support/results.json` 的 `class-weights:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |
+
+证据：`support/results.json` 的 `class-weights:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:class-weights:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -191,13 +191,13 @@
 
 上游示例: [`sweep.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/sweep.py)
 
-| 设备 | 结果 | 未覆盖范围 |
+| 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite sweep.py |
-
-证据：`support/results.json` 的 `sweep:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
+
+证据：`support/results.json` 的 `sweep:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 证据：`support/results.json` 的 `example:sweep:ascend`（`python tools/run_upstream_tests.py` 生成）。

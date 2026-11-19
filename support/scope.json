@@ -237,7 +237,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "avg-checkpoints:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite avg_checkpoints.py"
         },
         "rocm": {
           "status": "not_applicable",

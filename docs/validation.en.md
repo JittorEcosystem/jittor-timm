@@ -127,7 +127,9 @@ Upstream example: [`avg_checkpoints.py`](https://github.com/huggingface/pytorch-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite avg_checkpoints.py |
+
+Evidence: `avg-checkpoints:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 

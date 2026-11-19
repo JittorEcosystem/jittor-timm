@@ -32,7 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 |
+| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成一轮训练和验证并保存检查点。后端回退 0 次。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
 
@@ -47,7 +47,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 |
+| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成读取同一检查点并验证 20 张图。后端回退 0 次。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm validate.py: official validation loop on the trained checkpoint |
 
@@ -62,7 +62,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 |
+| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成读取同一检查点并生成 20 条预测。后端回退 0 次。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm inference.py: per-image predictions on the validation folder |
 

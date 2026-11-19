@@ -32,7 +32,7 @@ Upstream example: [`train.py`](https://github.com/huggingface/pytorch-image-mode
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. |
+| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed one epoch of training and validation with a saved checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
 
@@ -47,7 +47,7 @@ Upstream example: [`validate.py`](https://github.com/huggingface/pytorch-image-m
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. |
+| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed standalone validation on 20 images using that checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm validate.py: official validation loop on the trained checkpoint |
 
@@ -62,7 +62,7 @@ Upstream example: [`inference.py`](https://github.com/huggingface/pytorch-image-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. |
+| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed standalone inference yielding 20 predictions using that checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm inference.py: per-image predictions on the validation folder |
 

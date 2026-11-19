@@ -28,8 +28,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。",
-            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer."
+            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成一轮训练和验证并保存检查点。后端回退 0 次。",
+            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed one epoch of training and validation with a saved checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded."
           }
         },
         "rocm": {
@@ -62,8 +62,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。",
-            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer."
+            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成读取同一检查点并验证 20 张图。后端回退 0 次。",
+            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed standalone validation on 20 images using that checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded."
           }
         },
         "rocm": {
@@ -96,8 +96,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。",
-            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer."
+            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成读取同一检查点并生成 20 条预测。后端回退 0 次。",
+            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed standalone inference yielding 20 predictions using that checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded."
           }
         },
         "rocm": {

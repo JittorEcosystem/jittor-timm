@@ -75,7 +75,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：train.py 与 benchmark.py 在导入 timm.optim 时执行 from torch.optim.optimizer import Optimizer, required，jittor-compat 的 torch.optim.optimizer 未提供 required（ImportError）。 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：本 pin 上 train.py/benchmark.py 在导入 timm.optim 时缺 torch.optim 的 Adadelta/Adamax 等导出；补上 Jittor/jittor#18190 的 compat 声明后，benchmark.py --model resnet18 -b 4 --img-size 224 --device cuda --num-warm-iter 2 --num-bench-iter 10 --bench inference 可跑到 exit 0（infer_step_time 2.841 s、infer_batch_size 4）。PR 合并后即可直接记录为已验证。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 

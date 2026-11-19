@@ -329,7 +329,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "sweep:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite sweep.py"
         },
         "rocm": {
           "status": "not_applicable",

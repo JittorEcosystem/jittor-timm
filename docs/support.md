@@ -17,4 +17,4 @@
 | [权重平均](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/avg_checkpoints.py) | 未验证 | 已验证 | 不适用 | 未验证 |
 | [检查点清理](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/clean_checkpoint.py) | 未验证 | 已验证 | 不适用 | 未验证 |
 | [类别权重](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/class_weights.py) | 未验证 | 已验证 | 不适用 | 未验证 |
-| [超参扫描](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/sweep.py) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [超参扫描](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/sweep.py) | 未验证 | 已验证 | 不适用 | 未验证 |

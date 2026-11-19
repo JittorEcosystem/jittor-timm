@@ -17,4 +17,4 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Checkpoint averaging](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/avg_checkpoints.py) | Unverified | Verified | Not applicable | Unverified |
 | [Checkpoint cleaning](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/clean_checkpoint.py) | Unverified | Verified | Not applicable | Unverified |
 | [Class weights](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/class_weights.py) | Unverified | Verified | Not applicable | Unverified |
-| [Hyperparameter sweep](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/sweep.py) | Unverified | Unverified | Not applicable | Unverified |
+| [Hyperparameter sweep](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/sweep.py) | Unverified | Verified | Not applicable | Unverified |

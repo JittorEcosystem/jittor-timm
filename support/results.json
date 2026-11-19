@@ -744,6 +744,37 @@
       "exit_code": 0,
       "recorded_at": "2026-11-19T12:50:05.951358+00:00",
       "scope": "timm sweep.py: planned and ran the two-trial lr grid, results.csv written"
+    },
+    "example:onnx-validate:cpu": {
+      "schema_version": 1,
+      "kind": "example",
+      "device": "cpu",
+      "hardware": "Kunpeng-920 (aarch64)",
+      "hardware_source": "lscpu",
+      "upstream_commit": "d90ea08620e684ade06b61bed382bb4f42767b1d",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "upstream_path": "onnx_validate.py",
+      "command": [
+        "python",
+        "onnx_validate.py",
+        "<synthetic-validation-images>",
+        "--onnx-input",
+        "<resnet18.onnx>",
+        "--img-size",
+        "32",
+        "-b",
+        "1",
+        "-j",
+        "0"
+      ],
+      "exit_code": 0,
+      "recorded_at": "2026-11-19T16:24:51+00:00",
+      "model_sha256": "fd343dd9a2f5c56bebdc950117ce69842334b345e3a68b39d0b7fd0f131cfe73",
+      "log_sha256": "393c494eca7f20f3edd13eb2795a7ee673fb818ec11105b829fcdb6fa834cbdc",
+      "scope": {
+        "zh": "官方验证脚本处理 8 张合成图像。Jittor CPU 提供数据加载与预处理，ONNX Runtime 1.32 在 CPU 上执行推理。ResNet-18 由同一上游提交的 onnx_export.py 在原生 PyTorch 中导出。合成样本用于验证流程。",
+        "en": "The official validation script processed eight synthetic images. Jittor CPU handled loading and preprocessing, and ONNX Runtime 1.32 ran inference on CPU. Native PyTorch exported ResNet-18 with onnx_export.py at the same upstream commit. The synthetic inputs exercise the workflow."
+      }
     }
   }
 }

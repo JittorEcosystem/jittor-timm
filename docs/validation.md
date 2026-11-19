@@ -129,10 +129,12 @@
 
 | 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 已验证 | 官方验证脚本处理 8 张合成图像。Jittor CPU 提供数据加载与预处理，ONNX Runtime 1.32 在 CPU 上执行推理。ResNet-18 由同一上游提交的 onnx_export.py 在原生 PyTorch 中导出。合成样本用于验证流程。 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | 使用原生 PyTorch 从同一上游提交的 onnx_export.py 导出 ResNet-18 后，onnx_validate.py 在 ONNX Runtime 1.32 的 CPU 上跑完 8 张合成图像。本机 ONNX Runtime 未注册 Ascend 执行提供程序，Ascend 验证仍阻塞。 |
+
+证据：`support/results.json` 的 `example:onnx-validate:cpu`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="avg-checkpoints"></a>
 

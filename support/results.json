@@ -273,6 +273,63 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes and real torchvision visible to the shim"
+    },
+    "sweep:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "sweep.py",
+      "suites": {
+        "sweep.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "sweep.py",
+        "run",
+        "--sweep",
+        "lr=0.001",
+        "--name",
+        "smoke",
+        "--output",
+        "/tmp/eco-timm/sweeps",
+        "--gpus",
+        "0",
+        "--max-parallel",
+        "1",
+        "--quiet",
+        "--",
+        "--model",
+        "resnet18",
+        "--data-dir",
+        "/tmp/eco-timm/images",
+        "--epochs",
+        "1",
+        "-b",
+        "2",
+        "--num-classes",
+        "1",
+        "--workers",
+        "0"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "sweep.py::run"
+      ],
+      "upstream_commit": "d90ea08620e684ade06b61bed382bb4f42767b1d",
+      "upstream_version": "v1.0.31",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "timm": "1.0.31"
+      },
+      "recorded_at": "2026-11-19T03:38:48.885834+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes and real torchvision visible to the shim"
     }
   },
   "suites": {

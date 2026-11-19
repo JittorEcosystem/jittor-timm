@@ -75,7 +75,7 @@ Upstream example: [`benchmark.py`](https://github.com/huggingface/pytorch-image-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: train.py and benchmark.py import timm.optim, which runs from torch.optim.optimizer import Optimizer, required; jittor-compat's torch.optim.optimizer does not provide required (ImportError). |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: at this pin train.py/benchmark.py stop in timm.optim because torch.optim lacks Adadelta/Adamax and friends; with the compat declarations from Jittor/jittor#18190, benchmark.py --model resnet18 -b 4 --img-size 224 --device cuda --num-warm-iter 2 --num-bench-iter 10 --bench inference runs to exit 0 (infer_step_time 2.841 s, infer_batch_size 4). It can be recorded as verified as soon as that PR lands. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 

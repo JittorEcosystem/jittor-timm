@@ -77,7 +77,7 @@ Upstream example: [`benchmark.py`](https://github.com/huggingface/pytorch-image-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The wheels built from the combined Jittor candidate b64b57b87 completed the ResNet-18 FP32 benchmark at 224×224 with batch size four, two warmup iterations, and ten measured iterations, reaching 1325.8 images/s. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667. |
+| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when importing stock benchmark.py (Slurm 195748). Integrated Jittor 10ba0dd82 ran two warmup and ten measured iterations for ResNet-18 at 224×224 and batch 4, reaching 1,273.29 images/s on an RTX 4090 with zero backend fallback. Slurm 195749. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm benchmark.py: official inference and train-step benchmark |
 
@@ -92,7 +92,7 @@ Upstream example: [`bulk_runner.py`](https://github.com/huggingface/pytorch-imag
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The wheels built from the combined Jittor candidate b64b57b87 completed both official validation subprocesses at input sizes 224 and 288 using the candidate's training checkpoint. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667. |
+| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when importing stock bulk_runner.py (Slurm 195748). Integrated Jittor 10ba0dd82 ran two stock validation subprocesses on an RTX 4090 at input sizes 224 and 288, each over all 10,000 CIFAR-10 test images, with Top-1 23.05% and 19.82% and zero backend fallback. Slurm 195749. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
 
@@ -178,7 +178,7 @@ Upstream example: [`sweep.py`](https://github.com/huggingface/pytorch-image-mode
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The wheels built from the combined Jittor candidate b64b57b87 launched the real ResNet-18 training subprocess and completed one learning-rate trial with a saved checkpoint. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667. |
+| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when importing stock sweep.py (Slurm 195748). Integrated Jittor 10ba0dd82 completed two ResNet-18 trials at effective learning rates 0.001 and 0.002 on an RTX 4090. Each covered all 50,000 training and 10,000 test images, saved 122 finite checkpoint tensors, and recorded zero backend fallback. Top-1 was 34.69% and 36.27%, respectively. Slurm 195770. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
 

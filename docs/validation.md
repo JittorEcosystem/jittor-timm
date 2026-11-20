@@ -77,7 +77,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上完成 ResNet-18 FP32 推理基准，224×224、批大小 4、2 次预热、10 次计时，1325.8 图像/秒。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
+| NVIDIA / CUDA | 阻塞 | 锁定框架在导入原版 benchmark.py 时缺少 torch.fx.Tracer（作业 195748）。集成 Jittor 10ba0dd82 在 RTX 4090 用 ResNet-18、224×224 和批大小 4 完成两次预热及十次计时，吞吐量 1,273.29 张/秒，后端回退 0 次。作业 195749。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm benchmark.py: official inference and train-step benchmark |
 
@@ -92,7 +92,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上两条官方验证子进程在 224 和 288 输入尺寸上读取候选训练检查点并完成。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
+| NVIDIA / CUDA | 阻塞 | 锁定框架在导入原版 bulk_runner.py 时缺少 torch.fx.Tracer（作业 195748）。集成 Jittor 10ba0dd82 在 RTX 4090 完成 224 和 288 输入尺寸的两条原版 CUDA 验证子进程，每条覆盖 CIFAR-10 的全部 10,000 张测试图，Top-1 分别为 23.05% 和 19.82%，后端回退 0 次。作业 195749。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
 
@@ -178,7 +178,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上启动真实训练子进程完成一个 ResNet-18 学习率试验并保存检查点。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
+| NVIDIA / CUDA | 阻塞 | 锁定框架在导入原版 sweep.py 时缺少 torch.fx.Tracer（作业 195748）。集成 Jittor 10ba0dd82 在 RTX 4090 完成 ResNet-18 有效学习率 0.001 和 0.002 的两个试验。每个试验覆盖 CIFAR-10 的 50,000 张训练图与 10,000 张验证图，检查点各有 122 个有限张量，Top-1 分别为 34.69% 和 36.27%，后端回退 0 次。作业 195770。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
 

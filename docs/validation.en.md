@@ -32,7 +32,7 @@ Upstream example: [`train.py`](https://github.com/huggingface/pytorch-image-mode
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The wheels built from the combined Jittor candidate b64b57b87 completed one ResNet-18 epoch with 20 training and 20 validation images, saved the training checkpoint, and achieved 15% validation top-1. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667. |
+| NVIDIA / CUDA | Blocked | Stock train.py on clean Jittor 10ba0dd82 completed a CIFAR-10 epoch on one RTX 4090. All 50,000 training images were used in 1,000 batches and the checkpoint contained 122 finite model tensors. The runtime used JT_NO_FUSE=1 and recorded zero backend fallbacks. Slurm 195480. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043455556) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
 
@@ -47,7 +47,7 @@ Upstream example: [`validate.py`](https://github.com/huggingface/pytorch-image-m
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The wheels built from the combined Jittor candidate b64b57b87 loaded the candidate's training checkpoint and validated all 20 images. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667. |
+| NVIDIA / CUDA | Blocked | Stock validate.py on clean Jittor 10ba0dd82 reloaded the ResNet-18 checkpoint and evaluated all 10,000 CIFAR-10 test images in 157 batches on one RTX 4090. Top-1 was 39.89% and Top-5 was 89.24%, with zero backend fallbacks. Slurm 195480. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043455556) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm validate.py: official validation loop on the trained checkpoint |
 
@@ -106,7 +106,7 @@ Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-imag
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | The stock CPU exporter on Jittor 10ba0dd8 stopped at torch.onnx.TrainingMode. Framework candidate 11836ef17 exported the Jittor-trained ResNet-18 checkpoint through the unchanged script and passed the model and forward checks. Logits from the independent native PyTorch export of the same weights differed by at most 1.05e-7 at batch sizes 1, 2 and 5. Slurm 195429. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725) |
+| CPU | Unverified | The stock exporter on 10ba0dd8 stopped at torch.onnx.TrainingMode. Framework candidate 11836ef17 exported the ResNet-18 checkpoint trained on all CIFAR-10 training images and passed the ONNX checker and forward comparison. The independent Jittor and native PyTorch exports of the same weights differed by at most 4.77e-7 in logits over three input shapes. Slurm 195481. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043861677) |
 | NVIDIA / CUDA | Blocked | The locked framework lacks torch.onnx.TrainingMode. On framework candidate 11836ef17, the focused test exported a warmed convolutional model on an RTX 4090 and matched ONNX Runtime over dynamic input sizes with zero backend fallbacks. The stock timm CLI result is recorded in the CPU row. Slurm 195428. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: torch.onnx export is explicitly unsupported by the jittor torch shim (compat/installers/compiler.py onnx_export raises NotImplementedError); torch.onnx.TrainingMode is now present so the example reaches that explicit error. |
@@ -119,7 +119,7 @@ Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-im
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | The locked framework lacks torch.fx.Tracer during import, job 195118. With framework candidate 11836ef17, the unchanged validator used the Jittor-exported ResNet-18 graph. CPUExecutionProvider processed all 20 images with 10.0% Top-1 and 55.0% Top-5, matching the native export of the same weights. Slurm 195429. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725) |
+| CPU | Blocked | The locked framework lacks torch.fx.Tracer during import, job 195118. Framework candidate 11836ef17 and native PyTorch independently exported the same checkpoint. The stock validator ran all 10,000 CIFAR-10 test images in 157 batches on CPUExecutionProvider for each graph. Both reported Top-1 40.25% and Top-5 89.41%, and Jittor recorded zero backend fallbacks. Slurm 195481. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043861677) |
 | NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when the stock validator imports. The end-to-end replay with framework candidate 11836ef17 used CPUExecutionProvider. CUDAExecutionProvider validation is pending. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: onnxruntime 1.32 imports, but this task validates a timm-exported ONNX model and torch.onnx export is unsupported, so no input model can be produced. |

@@ -263,7 +263,11 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 两个实际训练的 ResNet-18 检查点共有 122 个张量，19 个输入张量逐值不同。输出的 122 个张量均与独立 NumPy 平均逐元素一致。 Slurm 194598。",
+            "en": "The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The two trained ResNet-18 checkpoints contain 122 tensors and differ in 19. All 122 output tensors match the independent NumPy average element by element. Slurm 194598."
+          }
         },
         "cuda": {
           "status": "not_applicable",
@@ -297,7 +301,11 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 输出仅包含原检查点的 122 个模型张量，键名和值逐项一致。 Slurm 194598。",
+            "en": "The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The output contains the original 122 model tensors, with matching keys and values. Slurm 194598."
+          }
         },
         "cuda": {
           "status": "not_applicable",
@@ -331,7 +339,11 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 在 20 张训练图像上统计 10 类，每类 2 个样本，写出的类别统计与输入一致。 Slurm 194598。",
+            "en": "The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The class statistics match the 20-image training set, with two images in each of ten classes. Slurm 194598."
+          }
         },
         "cuda": {
           "status": "not_applicable",

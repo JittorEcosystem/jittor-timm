@@ -132,7 +132,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | 固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 两个实际训练的 ResNet-18 检查点共有 122 个张量，19 个输入张量逐值不同。输出的 122 个张量均与独立 NumPy 平均逐元素一致。 Slurm 194598。 |
 | NVIDIA / CUDA | 不适用 | 该上游脚本把检查点张量加载到 CPU 并在 CPU 上求平均。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
@@ -147,7 +147,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | 固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 输出仅包含原检查点的 122 个模型张量，键名和值逐项一致。 Slurm 194598。 |
 | NVIDIA / CUDA | 不适用 | 该上游脚本将检查点加载到 CPU，仅保留模型权重后重新保存。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
@@ -162,7 +162,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | 固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 在 20 张训练图像上统计 10 类，每类 2 个样本，写出的类别统计与输入一致。 Slurm 194598。 |
 | NVIDIA / CUDA | 不适用 | 该上游脚本在主机上统计数据集标签并计算类别权重，无 CUDA 执行入口。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |

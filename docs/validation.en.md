@@ -132,7 +132,7 @@ Upstream example: [`avg_checkpoints.py`](https://github.com/huggingface/pytorch-
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Blocked | The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The two trained ResNet-18 checkpoints contain 122 tensors and differ in 19. All 122 output tensors match the independent NumPy average element by element. Slurm 194598. |
 | NVIDIA / CUDA | Not applicable | The upstream script loads checkpoint tensors onto the CPU and averages them there. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
@@ -147,7 +147,7 @@ Upstream example: [`clean_checkpoint.py`](https://github.com/huggingface/pytorch
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Blocked | The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The output contains the original 122 model tensors, with matching keys and values. Slurm 194598. |
 | NVIDIA / CUDA | Not applicable | The upstream script loads the checkpoint onto the CPU and resaves the model weights. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
@@ -162,7 +162,7 @@ Upstream example: [`class_weights.py`](https://github.com/huggingface/pytorch-im
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Blocked | The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The class statistics match the 20-image training set, with two images in each of ten classes. Slurm 194598. |
 | NVIDIA / CUDA | Not applicable | The upstream script counts dataset labels and computes class weights on the host. It has no CUDA execution entry point. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |

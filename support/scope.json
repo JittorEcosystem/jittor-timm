@@ -195,15 +195,15 @@
         "cpu": {
           "status": "unverified",
           "scope": {
-            "zh": "集成提交 10ba0dd8 执行原版 CPU 导出脚本，在 torch.onnx.TrainingMode 处停止。原生 PyTorch 使用同一 ResNet-18 检查点完成导出和前向对照。作业 195115。",
-            "en": "The stock CPU exporter on integrated Jittor 10ba0dd8 stopped at torch.onnx.TrainingMode. Native PyTorch exported the same ResNet-18 checkpoint and completed the forward comparison, job 195115."
+            "zh": "集成提交 10ba0dd8 的原版 CPU 导出停在 torch.onnx.TrainingMode。框架候选 11836ef17 从 Jittor 训练的 ResNet-18 检查点完成原版 ONNX 导出、模型检查和前向对照。与同权重的原生 PyTorch 导出对拍，批大小 1、2、5 的 logits 最大绝对差为 1.05e-7。作业 195429。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725)",
+            "en": "The stock CPU exporter on Jittor 10ba0dd8 stopped at torch.onnx.TrainingMode. Framework candidate 11836ef17 exported the Jittor-trained ResNet-18 checkpoint through the unchanged script and passed the model and forward checks. Logits from the independent native PyTorch export of the same weights differed by at most 1.05e-7 at batch sizes 1, 2 and 5. Slurm 195429. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725)"
           }
         },
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。",
-            "en": "Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason."
+            "zh": "锁定框架缺少 torch.onnx.TrainingMode。框架候选 11836ef17 的定向测试覆盖 RTX 4090 上已热身的卷积模型及动态输入尺寸，导出结果与 ONNX Runtime 对拍通过，后端回退 0 次。原版 timm 导出脚本的证据记录在 CPU 项。作业 195428。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725)",
+            "en": "The locked framework lacks torch.onnx.TrainingMode. On framework candidate 11836ef17, the focused test exported a warmed convolutional model on an RTX 4090 and matched ONNX Runtime over dynamic input sizes with zero backend fallbacks. The stock timm CLI result is recorded in the CPU row. Slurm 195428. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725)"
           }
         },
         "rocm": {
@@ -234,15 +234,15 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "锁定框架在导入时缺少 torch.fx.Tracer，作业 195118。集成提交 10ba0dd8 使用原生 PyTorch 从同一 Jittor 训练权重导出的 ONNX 文件，执行原版验证脚本。CPUExecutionProvider 处理全部 20 张图，Top-1 10.0%，Top-5 55.0%，与原生预处理一致。作业 195115。",
-            "en": "The locked framework lacks torch.fx.Tracer during import, job 195118. On integrated Jittor 10ba0dd8, the stock validator processed all 20 images with CPUExecutionProvider using an ONNX graph exported by native PyTorch from the same Jittor-trained weights. Top-1 10.0% and Top-5 55.0% matched native preprocessing, job 195115."
+            "zh": "锁定框架导入时缺少 torch.fx.Tracer，作业 195118。框架候选 11836ef17 上，原版验证脚本使用 Jittor 导出的 ResNet-18 ONNX 文件。CPUExecutionProvider 跑完 20 张图像，Top-1 10.0%，Top-5 55.0%，同权重原生导出对照相同。作业 195429。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725)",
+            "en": "The locked framework lacks torch.fx.Tracer during import, job 195118. With framework candidate 11836ef17, the unchanged validator used the Jittor-exported ResNet-18 graph. CPUExecutionProvider processed all 20 images with 10.0% Top-1 and 55.0% Top-5, matching the native export of the same weights. Slurm 195429. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725)"
           }
         },
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。",
-            "en": "Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason."
+            "zh": "锁定框架导入原版验证脚本时缺少 torch.fx.Tracer。框架候选 11836ef17 的端到端复跑使用 CPUExecutionProvider。CUDAExecutionProvider 场景仍待实测。",
+            "en": "The locked framework lacks torch.fx.Tracer when the stock validator imports. The end-to-end replay with framework candidate 11836ef17 used CPUExecutionProvider. CUDAExecutionProvider validation is pending."
           }
         },
         "rocm": {

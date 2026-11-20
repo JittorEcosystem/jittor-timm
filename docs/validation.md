@@ -106,7 +106,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 未验证 | 集成提交 10ba0dd8 执行原版 CPU 导出脚本，在 torch.onnx.TrainingMode 处停止。原生 PyTorch 使用同一 ResNet-18 检查点完成导出和前向对照。作业 195115。 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：torch.onnx 导出在 jittor torch shim 中明确不受支持（compat/installers/compiler.py 的 onnx_export 直接抛 NotImplementedError）；已补上 torch.onnx.TrainingMode，示例可以走到该显式错误。 |
@@ -119,7 +119,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | 锁定框架在导入时缺少 torch.fx.Tracer，作业 195118。集成提交 10ba0dd8 使用原生 PyTorch 从同一 Jittor 训练权重导出的 ONNX 文件，执行原版验证脚本。CPUExecutionProvider 处理全部 20 张图，Top-1 10.0%，Top-5 55.0%，与原生预处理一致。作业 195115。 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：onnxruntime 1.32 已可导入，但本任务要验证由 timm 导出的 ONNX 模型，而 torch.onnx 导出不受支持，无法生成输入模型。 |

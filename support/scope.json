@@ -193,7 +193,11 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": {
+            "zh": "集成提交 10ba0dd8 执行原版 CPU 导出脚本，在 torch.onnx.TrainingMode 处停止。原生 PyTorch 使用同一 ResNet-18 检查点完成导出和前向对照。作业 195115。",
+            "en": "The stock CPU exporter on integrated Jittor 10ba0dd8 stopped at torch.onnx.TrainingMode. Native PyTorch exported the same ResNet-18 checkpoint and completed the forward comparison, job 195115."
+          }
         },
         "cuda": {
           "status": "blocked",
@@ -228,7 +232,11 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "锁定框架在导入时缺少 torch.fx.Tracer，作业 195118。集成提交 10ba0dd8 使用原生 PyTorch 从同一 Jittor 训练权重导出的 ONNX 文件，执行原版验证脚本。CPUExecutionProvider 处理全部 20 张图，Top-1 10.0%，Top-5 55.0%，与原生预处理一致。作业 195115。",
+            "en": "The locked framework lacks torch.fx.Tracer during import, job 195118. On integrated Jittor 10ba0dd8, the stock validator processed all 20 images with CPUExecutionProvider using an ONNX graph exported by native PyTorch from the same Jittor-trained weights. Top-1 10.0% and Top-5 55.0% matched native preprocessing, job 195115."
+          }
         },
         "cuda": {
           "status": "blocked",

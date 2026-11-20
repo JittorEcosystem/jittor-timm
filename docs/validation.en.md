@@ -106,7 +106,7 @@ Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-imag
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Unverified | The stock CPU exporter on integrated Jittor 10ba0dd8 stopped at torch.onnx.TrainingMode. Native PyTorch exported the same ResNet-18 checkpoint and completed the forward comparison, job 195115. |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: torch.onnx export is explicitly unsupported by the jittor torch shim (compat/installers/compiler.py onnx_export raises NotImplementedError); torch.onnx.TrainingMode is now present so the example reaches that explicit error. |
@@ -119,7 +119,7 @@ Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-im
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Blocked | The locked framework lacks torch.fx.Tracer during import, job 195118. On integrated Jittor 10ba0dd8, the stock validator processed all 20 images with CPUExecutionProvider using an ONNX graph exported by native PyTorch from the same Jittor-trained weights. Top-1 10.0% and Top-5 55.0% matched native preprocessing, job 195115. |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: onnxruntime 1.32 imports, but this task validates a timm-exported ONNX model and torch.onnx export is unsupported, so no input model can be produced. |

@@ -77,7 +77,7 @@ Upstream example: [`benchmark.py`](https://github.com/huggingface/pytorch-image-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when importing stock benchmark.py (Slurm 195748). Integrated Jittor 10ba0dd82 ran two warmup and ten measured iterations for ResNet-18 at 224×224 and batch 4, reaching 1,273.29 images/s on an RTX 4090 with zero backend fallback. Slurm 195749. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
+| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when importing stock benchmark.py (Slurm 195748). Integrated Jittor 10ba0dd82 ran two warmup and ten measured iterations for ResNet-18 at 224×224 and batch 4, reaching 1,273.29 images/s on an RTX 4090 with zero backend fallback. Slurm 195749. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) The lock candidate with FX and related ports completed the stock ResNet-18 benchmark at 224×224, batch size 4, two warm-ups, and ten measured iterations on one RTX 4090. Throughput was 994.61 images per second with zero CUDA fallbacks. Job 196186. [Lock candidate](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7052873247) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm benchmark.py: official inference and train-step benchmark |
 
@@ -92,7 +92,7 @@ Upstream example: [`bulk_runner.py`](https://github.com/huggingface/pytorch-imag
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when importing stock bulk_runner.py (Slurm 195748). Integrated Jittor 10ba0dd82 ran two stock validation subprocesses on an RTX 4090 at input sizes 224 and 288, each over all 10,000 CIFAR-10 test images, with Top-1 23.05% and 19.82% and zero backend fallback. Slurm 195749. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
+| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when importing stock bulk_runner.py (Slurm 195748). Integrated Jittor 10ba0dd82 ran two stock validation subprocesses on an RTX 4090 at input sizes 224 and 288, each over all 10,000 CIFAR-10 test images, with Top-1 23.05% and 19.82% and zero backend fallback. Slurm 195749. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) The lock candidate with FX and related ports completed both stock CIFAR-10 bulk validation profiles. Top-1 accuracy was 23.05% at 224×224 and 19.82% at 288×288, with zero CUDA fallbacks in both children. Job 196186. [Lock candidate](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7052945396) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
 

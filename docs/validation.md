@@ -77,7 +77,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 锁定框架在导入原版 benchmark.py 时缺少 torch.fx.Tracer（作业 195748）。集成 Jittor 10ba0dd82 在 RTX 4090 用 ResNet-18、224×224 和批大小 4 完成两次预热及十次计时，吞吐量 1,273.29 张/秒，后端回退 0 次。作业 195749。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
+| NVIDIA / CUDA | 阻塞 | 锁定框架在导入原版 benchmark.py 时缺少 torch.fx.Tracer（作业 195748）。集成 Jittor 10ba0dd82 在 RTX 4090 用 ResNet-18、224×224 和批大小 4 完成两次预热及十次计时，吞吐量 1,273.29 张/秒，后端回退 0 次。作业 195749。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) 锁定版加 FX 等移植的候选完成原版 ResNet-18 基准。单卡 RTX 4090、224×224、批大小 4、预热 2 次、测量 10 次，吞吐为 994.61 张/秒，CUDA 回退 0 次。作业 196186。 [锁定版候选](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7052873247) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm benchmark.py: official inference and train-step benchmark |
 
@@ -92,7 +92,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 锁定框架在导入原版 bulk_runner.py 时缺少 torch.fx.Tracer（作业 195748）。集成 Jittor 10ba0dd82 在 RTX 4090 完成 224 和 288 输入尺寸的两条原版 CUDA 验证子进程，每条覆盖 CIFAR-10 的全部 10,000 张测试图，Top-1 分别为 23.05% 和 19.82%，后端回退 0 次。作业 195749。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) |
+| NVIDIA / CUDA | 阻塞 | 锁定框架在导入原版 bulk_runner.py 时缺少 torch.fx.Tracer（作业 195748）。集成 Jittor 10ba0dd82 在 RTX 4090 完成 224 和 288 输入尺寸的两条原版 CUDA 验证子进程，每条覆盖 CIFAR-10 的全部 10,000 张测试图，Top-1 分别为 23.05% 和 19.82%，后端回退 0 次。作业 195749。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7046753528) 锁定版加 FX 等移植的候选完成相同的两组 CIFAR-10 原版批量验证，Top-1 分别为 23.05%（224×224）和 19.82%（288×288），两个 CUDA 子进程均无回退。作业 196186。 [锁定版候选](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7052945396) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
 

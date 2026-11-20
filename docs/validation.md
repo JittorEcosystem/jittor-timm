@@ -32,7 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成一轮训练和验证并保存检查点。后端回退 0 次。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上用前述 20 条训练和 20 条验证样本完成 ResNet-18 一轮，保存训练检查点，验证 top-1 为 15%。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
 
@@ -47,7 +47,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成读取同一检查点并验证 20 张图。后端回退 0 次。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上读取候选训练检查点，完成 20 张验证图像的官方验证。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm validate.py: official validation loop on the trained checkpoint |
 
@@ -62,7 +62,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成读取同一检查点并生成 20 条预测。后端回退 0 次。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上读取候选训练检查点，为 20 张图像写出 20 行概率结果。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm inference.py: per-image predictions on the validation folder |
 
@@ -77,7 +77,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | Jittor `0ab80932e` 在 RTX 4090 上完成 ResNet-18 FP32 推理基准，224×224 输入、批大小 4、2 次预热、10 次计时，实测 1320.75 图像/秒，后端回退 0 次。固定 Jittor 版本尚未复验。 |
+| NVIDIA / CUDA | 未验证 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上完成 ResNet-18 FP32 推理基准，224×224、批大小 4、2 次预热、10 次计时，1325.8 图像/秒。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm benchmark.py: official inference and train-step benchmark |
 
@@ -92,7 +92,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | Jittor `0ab80932e` 在 RTX 4090 使用同一个 ResNet-18 检查点完成两条官方验证子进程，输入尺寸分别为 224 和 288。两个子进程均确认 CUDA 分配和零后端回退。固定 Jittor 版本尚未复验。 |
+| NVIDIA / CUDA | 未验证 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上两条官方验证子进程在 224 和 288 输入尺寸上读取候选训练检查点并完成。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
 
@@ -132,7 +132,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 两个实际训练的 ResNet-18 检查点共有 122 个张量，19 个输入张量逐值不同。输出的 122 个张量均与独立 NumPy 平均逐元素一致。 Slurm 194598。 |
+| CPU | 阻塞 | 固定框架版本的 timm 导入缺少 torch.fx.Tracer。Jittor 组合候选 b64b57b87 的安装包在 AMD EPYC 7543 上两个 ResNet-18 检查点的全部 122 个张量均与 NumPy 平均值一致。 后端回退为 0。Slurm 194668。 |
 | NVIDIA / CUDA | 不适用 | 该上游脚本把检查点张量加载到 CPU 并在 CPU 上求平均。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
@@ -147,7 +147,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 输出仅包含原检查点的 122 个模型张量，键名和值逐项一致。 Slurm 194598。 |
+| CPU | 阻塞 | 固定框架版本的 timm 导入缺少 torch.fx.Tracer。Jittor 组合候选 b64b57b87 的安装包在 AMD EPYC 7543 上清理后的 122 个模型张量与输入逐项一致。 后端回退为 0。Slurm 194668。 |
 | NVIDIA / CUDA | 不适用 | 该上游脚本将检查点加载到 CPU，仅保留模型权重后重新保存。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
@@ -162,7 +162,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | 固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 在 20 张训练图像上统计 10 类，每类 2 个样本，写出的类别统计与输入一致。 Slurm 194598。 |
+| CPU | 阻塞 | 固定框架版本的 timm 导入缺少 torch.fx.Tracer。Jittor 组合候选 b64b57b87 的安装包在 AMD EPYC 7543 上统计 20 张样本，每个类别两张。 后端回退为 0。Slurm 194668。 |
 | NVIDIA / CUDA | 不适用 | 该上游脚本在主机上统计数据集标签并计算类别权重，无 CUDA 执行入口。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |
@@ -178,7 +178,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | Jittor `0ab80932e` 在 RTX 4090 以合成 ImageFolder 运行一个 ResNet-18 trial，训练一轮并保存检查点。训练子进程确认 CUDA 分配和零后端回退。固定 Jittor 版本尚未复验。 |
+| NVIDIA / CUDA | 未验证 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上启动真实训练子进程完成一个 ResNet-18 学习率试验并保存检查点。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
 

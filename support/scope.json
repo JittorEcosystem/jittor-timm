@@ -28,8 +28,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成一轮训练和验证并保存检查点。后端回退 0 次。",
-            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed one epoch of training and validation with a saved checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded."
+            "zh": "Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上用前述 20 条训练和 20 条验证样本完成 ResNet-18 一轮，保存训练检查点，验证 top-1 为 15%。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。",
+            "en": "The wheels built from the combined Jittor candidate b64b57b87 completed one ResNet-18 epoch with 20 training and 20 validation images, saved the training checkpoint, and achieved 15% validation top-1. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667."
           }
         },
         "rocm": {
@@ -62,8 +62,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成读取同一检查点并验证 20 张图。后端回退 0 次。",
-            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed standalone validation on 20 images using that checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded."
+            "zh": "Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上读取候选训练检查点，完成 20 张验证图像的官方验证。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。",
+            "en": "The wheels built from the combined Jittor candidate b64b57b87 loaded the candidate's training checkpoint and validated all 20 images. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667."
           }
         },
         "rocm": {
@@ -96,8 +96,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 Jittor CUDA 复跑在导入 torchvision FX 特征提取模块时停止。兼容层缺少 torch.fx.Tracer。 另在框架提交 `0ab80932e` 上，ResNet-18 在 RTX 4090 使用合成 ImageFolder 完成读取同一检查点并生成 20 条预测。后端回退 0 次。",
-            "en": "The pinned Jittor CUDA rerun stops while importing torchvision's FX feature extraction module because the compatibility frontend lacks torch.fx.Tracer. With framework commit `0ab80932e`, ResNet-18 completed standalone inference yielding 20 predictions using that checkpoint on a synthetic ImageFolder fixture and one RTX 4090. Zero backend fallbacks were recorded."
+            "zh": "Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上读取候选训练检查点，为 20 张图像写出 20 行概率结果。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。",
+            "en": "The wheels built from the combined Jittor candidate b64b57b87 loaded the candidate's training checkpoint and wrote 20 probability rows for 20 images. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667."
           }
         },
         "rocm": {
@@ -130,8 +130,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "Jittor `0ab80932e` 在 RTX 4090 上完成 ResNet-18 FP32 推理基准，224×224 输入、批大小 4、2 次预热、10 次计时，实测 1320.75 图像/秒，后端回退 0 次。固定 Jittor 版本尚未复验。",
-            "en": "With Jittor `0ab80932e`, the RTX 4090 benchmark completed ResNet-18 FP32 inference at 224×224 and batch size 4, using 2 warm-up and 10 timed iterations. It reported 1320.75 images/s and zero backend fallback. The pinned Jittor version still needs a rerun."
+            "zh": "Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上完成 ResNet-18 FP32 推理基准，224×224、批大小 4、2 次预热、10 次计时，1325.8 图像/秒。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。",
+            "en": "The wheels built from the combined Jittor candidate b64b57b87 completed the ResNet-18 FP32 benchmark at 224×224 with batch size four, two warmup iterations, and ten measured iterations, reaching 1325.8 images/s. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667."
           }
         },
         "rocm": {
@@ -164,8 +164,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "Jittor `0ab80932e` 在 RTX 4090 使用同一个 ResNet-18 检查点完成两条官方验证子进程，输入尺寸分别为 224 和 288。两个子进程均确认 CUDA 分配和零后端回退。固定 Jittor 版本尚未复验。",
-            "en": "With Jittor `0ab80932e`, the bulk runner executed two official validation subprocesses on an RTX 4090, at image sizes 224 and 288 using the same ResNet-18 checkpoint. Both child runs recorded CUDA allocation and zero backend fallback. The pinned Jittor version still needs a rerun."
+            "zh": "Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上两条官方验证子进程在 224 和 288 输入尺寸上读取候选训练检查点并完成。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。",
+            "en": "The wheels built from the combined Jittor candidate b64b57b87 completed both official validation subprocesses at input sizes 224 and 288 using the candidate's training checkpoint. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667."
           }
         },
         "rocm": {
@@ -265,8 +265,8 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 两个实际训练的 ResNet-18 检查点共有 122 个张量，19 个输入张量逐值不同。输出的 122 个张量均与独立 NumPy 平均逐元素一致。 Slurm 194598。",
-            "en": "The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The two trained ResNet-18 checkpoints contain 122 tensors and differ in 19. All 122 output tensors match the independent NumPy average element by element. Slurm 194598."
+            "zh": "固定框架版本的 timm 导入缺少 torch.fx.Tracer。Jittor 组合候选 b64b57b87 的安装包在 AMD EPYC 7543 上两个 ResNet-18 检查点的全部 122 个张量均与 NumPy 平均值一致。 后端回退为 0。Slurm 194668。",
+            "en": "The pinned framework lacks torch.fx.Tracer during timm import. The wheels built from the combined Jittor candidate b64b57b87 produced 122 averaged ResNet-18 tensors matching NumPy. AMD EPYC 7543 with zero backend fallback. Slurm 194668."
           }
         },
         "cuda": {
@@ -303,8 +303,8 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 输出仅包含原检查点的 122 个模型张量，键名和值逐项一致。 Slurm 194598。",
-            "en": "The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The output contains the original 122 model tensors, with matching keys and values. Slurm 194598."
+            "zh": "固定框架版本的 timm 导入缺少 torch.fx.Tracer。Jittor 组合候选 b64b57b87 的安装包在 AMD EPYC 7543 上清理后的 122 个模型张量与输入逐项一致。 后端回退为 0。Slurm 194668。",
+            "en": "The pinned framework lacks torch.fx.Tracer during timm import. The wheels built from the combined Jittor candidate b64b57b87 produced 122 cleaned model tensors matching their inputs. AMD EPYC 7543 with zero backend fallback. Slurm 194668."
           }
         },
         "cuda": {
@@ -341,8 +341,8 @@
         "cpu": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 提交加载 timm 时缺少 torch.fx.Tracer。Jittor 0ab80932e 在 AMD EPYC 7543 上完成原脚本。 在 20 张训练图像上统计 10 类，每类 2 个样本，写出的类别统计与输入一致。 Slurm 194598。",
-            "en": "The pinned Jittor commit lacks torch.fx.Tracer during timm import. Jittor 0ab80932e completed the original script on an AMD EPYC 7543. The class statistics match the 20-image training set, with two images in each of ten classes. Slurm 194598."
+            "zh": "固定框架版本的 timm 导入缺少 torch.fx.Tracer。Jittor 组合候选 b64b57b87 的安装包在 AMD EPYC 7543 上统计 20 张样本，每个类别两张。 后端回退为 0。Slurm 194668。",
+            "en": "The pinned framework lacks torch.fx.Tracer during timm import. The wheels built from the combined Jittor candidate b64b57b87 counted 20 samples, with two in each of ten classes. AMD EPYC 7543 with zero backend fallback. Slurm 194668."
           }
         },
         "cuda": {
@@ -382,8 +382,8 @@
         "cuda": {
           "status": "unverified",
           "scope": {
-            "zh": "Jittor `0ab80932e` 在 RTX 4090 以合成 ImageFolder 运行一个 ResNet-18 trial，训练一轮并保存检查点。训练子进程确认 CUDA 分配和零后端回退。固定 Jittor 版本尚未复验。",
-            "en": "With Jittor `0ab80932e`, one ResNet-18 trial on an RTX 4090 completed one epoch on a synthetic ImageFolder fixture and saved a checkpoint. The training child recorded CUDA allocation and zero backend fallback. The pinned Jittor version still needs a rerun."
+            "zh": "Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上启动真实训练子进程完成一个 ResNet-18 学习率试验并保存检查点。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。",
+            "en": "The wheels built from the combined Jittor candidate b64b57b87 launched the real ResNet-18 training subprocess and completed one learning-rate trial with a saved checkpoint. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667."
           }
         },
         "rocm": {

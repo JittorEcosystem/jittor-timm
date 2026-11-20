@@ -202,4 +202,4 @@ Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-imag
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: torch.onnx export is explicitly unsupported by the jittor torch shim (compat/installers/compiler.py onnx_export raises NotImplementedError); torch.onnx.TrainingMode is now present so the example reaches that explicit error. |
+| Ascend | Blocked | Ran the pinned upstream onnx_export.py on one Ascend 910B3 with the pinned Jittor version, a local ResNet-18 checkpoint, and 32×32 inputs. The script reached torch.onnx.export, raised NotImplementedError, and exited with status 1 before creating an ONNX file. |

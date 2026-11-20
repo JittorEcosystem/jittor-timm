@@ -207,8 +207,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：torch.onnx 导出在 jittor torch shim 中明确不受支持（compat/installers/compiler.py 的 onnx_export 直接抛 NotImplementedError）；已补上 torch.onnx.TrainingMode，示例可以走到该显式错误。",
-            "en": "Measured on Ascend 910B3: torch.onnx export is explicitly unsupported by the jittor torch shim (compat/installers/compiler.py onnx_export raises NotImplementedError); torch.onnx.TrainingMode is now present so the example reaches that explicit error."
+            "zh": "固定 Jittor 版本在单张 Ascend 910B3 上运行固定上游的 onnx_export.py，使用本地 ResNet-18 checkpoint 和 32×32 输入。脚本执行到 torch.onnx.export 时抛出 NotImplementedError，退出码为 1，未生成 ONNX 文件。",
+            "en": "Ran the pinned upstream onnx_export.py on one Ascend 910B3 with the pinned Jittor version, a local ResNet-18 checkpoint, and 32×32 inputs. The script reached torch.onnx.export, raised NotImplementedError, and exited with status 1 before creating an ONNX file."
           }
         }
       }

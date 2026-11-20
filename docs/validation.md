@@ -202,4 +202,4 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：torch.onnx 导出在 jittor torch shim 中明确不受支持（compat/installers/compiler.py 的 onnx_export 直接抛 NotImplementedError）；已补上 torch.onnx.TrainingMode，示例可以走到该显式错误。 |
+| Ascend | 阻塞 | 固定 Jittor 版本在单张 Ascend 910B3 上运行固定上游的 onnx_export.py，使用本地 ResNet-18 checkpoint 和 32×32 输入。脚本执行到 torch.onnx.export 时抛出 NotImplementedError，退出码为 1，未生成 ONNX 文件。 |

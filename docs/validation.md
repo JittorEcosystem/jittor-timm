@@ -119,7 +119,7 @@
 | CPU | 通过 | 官方验证脚本处理 8 张合成图像。Jittor CPU 提供数据加载与预处理，ONNX Runtime 1.32 在 CPU 上执行推理。ResNet-18 由同一上游提交的 onnx_export.py 在原生 PyTorch 中导出。合成样本用于验证流程。 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：装好 onnx 1.23 后，onnx_export.py 在 timm/utils/onnx.py 读到 torch.onnx.TrainingMode 时报 AttributeError——jittor-compat 没有实现 torch.onnx 导出面；onnx_validate.py 依赖导出的 .onnx 文件，因此同样阻塞。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 使用原生 PyTorch 从同一上游提交的 onnx_export.py 导出 ResNet-18 后，onnx_validate.py 在 ONNX Runtime 1.32 的 CPU 上跑完 8 张合成图像。本机 ONNX Runtime 未注册 Ascend 执行提供程序，Ascend 验证仍阻塞。 |
+| Ascend | 阻塞 | 使用原生 PyTorch 从同一上游提交的 onnx_export.py 导出 ResNet-18 后，onnx_validate.py 在 ONNX Runtime 1.32 的 CPU 上跑完 8 张合成图像。本机 ONNX Runtime 1.32 未注册 Ascend 执行提供程序。单独验证了同一个 ONNX 文件的 Ascend 推理。ATC 9.0 使用固定输入 1×3×32×32 转成 OM，AscendCL 在一张 910B3 上对一条合成张量执行前向。与 CPU ONNX Runtime 的 1000 个输出比较，最大绝对差为 9.39e-5，Top-5 顺序一致。官方 onnx_validate.py 的 Ascend 路径仍待验证。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `example:onnx-validate:cpu`（`python tools/run_upstream_tests.py` 生成）。
 

@@ -62,7 +62,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上读取候选训练检查点，为 20 张图像写出 20 行概率结果。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 10ba0dd82 与原生 PyTorch 在 RTX 4090 上使用原版 inference.py 和同一 ResNet-18 检查点，为 CIFAR-10 全部 10,000 张测试图输出 10 类 logits。原版默认运行的 Top-1 预测全部一致。统一前向精度为 IEEE FP32 后，两侧预处理张量逐字节一致，100,000 个 logits 最大差 4.53e-6，Jittor 回退 0 次。作业 195667、195676。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045060834) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm inference.py: per-image predictions on the validation folder |
 

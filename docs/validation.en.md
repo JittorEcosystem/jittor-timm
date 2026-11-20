@@ -62,7 +62,7 @@ Upstream example: [`inference.py`](https://github.com/huggingface/pytorch-image-
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The wheels built from the combined Jittor candidate b64b57b87 loaded the candidate's training checkpoint and wrote 20 probability rows for 20 images. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667. |
+| NVIDIA / CUDA | Blocked | Jittor 10ba0dd82 and native PyTorch used stock inference.py with the same ResNet-18 checkpoint on an RTX 4090, each emitting 10 logits for all 10,000 CIFAR-10 test images. All top-1 predictions matched with the script defaults. With matched IEEE FP32 at model execution, the preprocessed tensors were byte-identical and the maximum error over 100,000 logits was 4.53e-6. Jittor recorded zero backend fallbacks. Slurm 195667 and 195676. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045060834) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | timm inference.py: per-image predictions on the validation folder |
 

@@ -96,8 +96,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "Jittor 组合候选 b64b57b87 的安装包在 RTX 4090 上读取候选训练检查点，为 20 张图像写出 20 行概率结果。 后端回退为 0。固定框架版本仍待验证。Slurm 194667。",
-            "en": "The wheels built from the combined Jittor candidate b64b57b87 loaded the candidate's training checkpoint and wrote 20 probability rows for 20 images. RTX 4090 with zero backend fallback. The pinned framework remains unverified. Slurm 194667."
+            "zh": "Jittor 10ba0dd82 与原生 PyTorch 在 RTX 4090 上使用原版 inference.py 和同一 ResNet-18 检查点，为 CIFAR-10 全部 10,000 张测试图输出 10 类 logits。原版默认运行的 Top-1 预测全部一致。统一前向精度为 IEEE FP32 后，两侧预处理张量逐字节一致，100,000 个 logits 最大差 4.53e-6，Jittor 回退 0 次。作业 195667、195676。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045060834)",
+            "en": "Jittor 10ba0dd82 and native PyTorch used stock inference.py with the same ResNet-18 checkpoint on an RTX 4090, each emitting 10 logits for all 10,000 CIFAR-10 test images. All top-1 predictions matched with the script defaults. With matched IEEE FP32 at model execution, the preprocessed tensors were byte-identical and the maximum error over 100,000 logits was 4.53e-6. Jittor recorded zero backend fallbacks. Slurm 195667 and 195676. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045060834)"
           }
         },
         "rocm": {

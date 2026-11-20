@@ -120,7 +120,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 阻塞 | 锁定框架导入时缺少 torch.fx.Tracer，作业 195118。框架候选 11836ef17 与原生 PyTorch 各自导出同一个检查点，原版验证脚本在 CPUExecutionProvider 上各跑完 CIFAR-10 全部 10,000 张测试图、157 批。Top-1 均为 40.25%，Top-5 均为 89.41%，Jittor 后端回退为 0。作业 195481。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043861677) |
-| NVIDIA / CUDA | 阻塞 | 锁定框架导入原版验证脚本时缺少 torch.fx.Tracer。框架候选 11836ef17 的端到端复跑使用 CPUExecutionProvider。CUDAExecutionProvider 场景仍待实测。 |
+| NVIDIA / CUDA | 阻塞 | 锁定框架导入原版验证脚本时缺少 torch.fx.Tracer。框架候选 11836ef17 导出的 ResNet-18 与原生 PyTorch 导出图均在 RTX 4090 上验证了 CIFAR-10 全部 10,000 张测试图。ONNX Runtime 1.27.0 显式启用 CUDAExecutionProvider 和禁用 CPU 回退，两侧的 7,693 次算子调用均在 CUDA 上执行。预处理输入逐字节一致，Top-1 预测全部一致，所有 logits 最大绝对差为 1.91e-6。作业 195722、195730。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045951403) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：onnxruntime 1.32 已可导入，但本任务要验证由 timm 导出的 ONNX 模型，而 torch.onnx 导出不受支持，无法生成输入模型。 |
 

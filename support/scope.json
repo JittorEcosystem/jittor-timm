@@ -241,8 +241,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "锁定框架导入原版验证脚本时缺少 torch.fx.Tracer。框架候选 11836ef17 的端到端复跑使用 CPUExecutionProvider。CUDAExecutionProvider 场景仍待实测。",
-            "en": "The locked framework lacks torch.fx.Tracer when the stock validator imports. The end-to-end replay with framework candidate 11836ef17 used CPUExecutionProvider. CUDAExecutionProvider validation is pending."
+            "zh": "锁定框架导入原版验证脚本时缺少 torch.fx.Tracer。框架候选 11836ef17 导出的 ResNet-18 与原生 PyTorch 导出图均在 RTX 4090 上验证了 CIFAR-10 全部 10,000 张测试图。ONNX Runtime 1.27.0 显式启用 CUDAExecutionProvider 和禁用 CPU 回退，两侧的 7,693 次算子调用均在 CUDA 上执行。预处理输入逐字节一致，Top-1 预测全部一致，所有 logits 最大绝对差为 1.91e-6。作业 195722、195730。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045951403)",
+            "en": "The locked framework lacks torch.fx.Tracer when the stock validator imports. ResNet-18 graphs from candidate 11836ef17 and native PyTorch were both validated on all 10,000 CIFAR-10 test images on an RTX 4090. ONNX Runtime 1.27.0 selected CUDAExecutionProvider with CPU fallback disabled, and all 7,693 operator invocations per session ran on CUDA. Preprocessed inputs were byte-identical, all top-1 predictions agreed, and the maximum logit difference was 1.91e-6. Slurm 195722 and 195730. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045951403)"
           }
         },
         "rocm": {

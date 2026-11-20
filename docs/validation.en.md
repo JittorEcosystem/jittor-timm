@@ -120,7 +120,7 @@ Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-im
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Blocked | The locked framework lacks torch.fx.Tracer during import, job 195118. Framework candidate 11836ef17 and native PyTorch independently exported the same checkpoint. The stock validator ran all 10,000 CIFAR-10 test images in 157 batches on CPUExecutionProvider for each graph. Both reported Top-1 40.25% and Top-5 89.41%, and Jittor recorded zero backend fallbacks. Slurm 195481. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043861677) |
-| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when the stock validator imports. The end-to-end replay with framework candidate 11836ef17 used CPUExecutionProvider. CUDAExecutionProvider validation is pending. |
+| NVIDIA / CUDA | Blocked | The locked framework lacks torch.fx.Tracer when the stock validator imports. ResNet-18 graphs from candidate 11836ef17 and native PyTorch were both validated on all 10,000 CIFAR-10 test images on an RTX 4090. ONNX Runtime 1.27.0 selected CUDAExecutionProvider with CPU fallback disabled, and all 7,693 operator invocations per session ran on CUDA. Preprocessed inputs were byte-identical, all top-1 predictions agreed, and the maximum logit difference was 1.91e-6. Slurm 195722 and 195730. [Validation evidence](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045951403) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: onnxruntime 1.32 imports, but this task validates a timm-exported ONNX model and torch.onnx export is unsupported, so no input model can be produced. |
 

@@ -2,13 +2,13 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Rendered from the same scope and evidence as the support table; every task has a fixed section.
+Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.
 
-[支持范围](support.md) · [测试说明](testing.md)
+[Feature and hardware support](support.en.md) · [Acceptance and reproduction](testing.en.md)
 
 <a id="unit-tests"></a>
 
-## Unit tests
+## Upstream unit tests
 
 Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
 
@@ -17,7 +17,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | CPU | Unverified |
 | NVIDIA / CUDA | Unverified |
 | AMD / ROCm | Unverified |
-| Ascend | Verified |
+| Ascend | Passed |
 
 **Official suites / Ascend**
 
@@ -29,16 +29,16 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 Upstream example: [`train.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/train.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite train.py |
-
-Evidence: `train:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
+| Ascend | Passed | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
 
-Evidence: `example:train:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `train:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:train:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="validate"></a>
 
@@ -46,16 +46,16 @@ Evidence: `example:train:ascend` in `support/results.json` (written by `python t
 
 Upstream example: [`validate.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/validate.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite validate.py |
-
-Evidence: `validate:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite validate.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm validate.py: official validation loop on the trained checkpoint |
+| Ascend | Passed | timm validate.py: official validation loop on the trained checkpoint |
 
-Evidence: `example:validate:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `validate:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:validate:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="inference"></a>
 
@@ -63,16 +63,16 @@ Evidence: `example:validate:ascend` in `support/results.json` (written by `pytho
 
 Upstream example: [`inference.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/inference.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite inference.py |
-
-Evidence: `inference:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite inference.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm inference.py: per-image predictions on the validation folder |
+| Ascend | Passed | timm inference.py: per-image predictions on the validation folder |
 
-Evidence: `example:inference:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `inference:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:inference:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="benchmark"></a>
 
@@ -80,16 +80,16 @@ Evidence: `example:inference:ascend` in `support/results.json` (written by `pyth
 
 Upstream example: [`benchmark.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/benchmark.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite benchmark.py |
-
-Evidence: `benchmark:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite benchmark.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm benchmark.py: official inference and train-step benchmark |
+| Ascend | Passed | timm benchmark.py: official inference and train-step benchmark |
 
-Evidence: `example:benchmark:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `benchmark:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:benchmark:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="bulk-runner"></a>
 
@@ -97,29 +97,16 @@ Evidence: `example:benchmark:ascend` in `support/results.json` (written by `pyth
 
 Upstream example: [`bulk_runner.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/bulk_runner.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite bulk_runner.py |
-
-Evidence: `bulk-runner:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite bulk_runner.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
+| Ascend | Passed | timm bulk_runner.py: launched validate.py for both official resnet18 input configs (224 and 288) |
 
-Evidence: `example:bulk-runner:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `bulk-runner:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
-<a id="onnx-export"></a>
-
-## ONNX export
-
-Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_export.py)
-
-| Device | Result | Uncovered |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: torch.onnx export is explicitly unsupported by the jittor torch shim (compat/installers/compiler.py onnx_export raises NotImplementedError); torch.onnx.TrainingMode is now present so the example reaches that explicit error. |
+See `example:bulk-runner:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="onnx-validate"></a>
 
@@ -127,12 +114,14 @@ Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-imag
 
 Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_validate.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Passed | The official validation script processed eight synthetic images. Jittor CPU handled loading and preprocessing, and ONNX Runtime 1.32 ran inference on CPU. Native PyTorch exported ResNet-18 with onnx_export.py at the same upstream commit. The synthetic inputs exercise the workflow. |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: onnxruntime 1.32 imports, but this task validates a timm-exported ONNX model and torch.onnx export is unsupported, so no input model can be produced. |
+| Ascend | Blocked | Native PyTorch exported ResNet-18 with onnx_export.py at the pinned upstream commit. The official onnx_validate.py processed eight synthetic images with ONNX Runtime 1.32 on CPU. The installed ONNX Runtime 1.32 has no Ascend execution provider. A separate device check used ATC 9.0 to compile the same ONNX file to OM with a fixed 1×3×32×32 input, then ran one synthetic tensor through AscendCL on one 910B3. Against CPU ONNX Runtime, the maximum absolute difference across 1,000 outputs was 9.39e-5 and the top-five order matched. Running the pinned validator through a local wrapper then completed eight synthetic images with pinned Jittor preprocessing and AscendCL OM inference in a separate process. All eight images matched CPU ONNX Runtime in top-five order and the largest absolute logit difference was 1.06e-4. ONNX Runtime CANN 1.22.1 imported with NumPy 1.26.4. Running the official validator with the CANN provider and pinned Jittor in one process reproduced ACL_ERROR_REPEAT_INITIALIZE. A native PyTorch control reached inference with the same provider on CANN 9.0. Graph mode failed in aclgrphBuildInitialize and per-operator mode failed at the first Conv in aclopCompileAndExecute. The official validator remains blocked with this provider setup. |
+
+See `example:onnx-validate:cpu` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="avg-checkpoints"></a>
 
@@ -140,16 +129,16 @@ Upstream example: [`onnx_validate.py`](https://github.com/huggingface/pytorch-im
 
 Upstream example: [`avg_checkpoints.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/avg_checkpoints.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite avg_checkpoints.py |
-
-Evidence: `avg-checkpoints:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite avg_checkpoints.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
+| Ascend | Passed | timm avg_checkpoints.py: averaged model_best and checkpoint-0 into avg.pth.tar |
 
-Evidence: `example:avg-checkpoints:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `avg-checkpoints:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:avg-checkpoints:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="clean-checkpoint"></a>
 
@@ -157,16 +146,16 @@ Evidence: `example:avg-checkpoints:ascend` in `support/results.json` (written by
 
 Upstream example: [`clean_checkpoint.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/clean_checkpoint.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite clean_checkpoint.py |
-
-Evidence: `clean-checkpoint:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite clean_checkpoint.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
+| Ascend | Passed | timm clean_checkpoint.py: stripped and re-hashed last.pth.tar |
 
-Evidence: `example:clean-checkpoint:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `clean-checkpoint:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:clean-checkpoint:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="class-weights"></a>
 
@@ -174,16 +163,16 @@ Evidence: `example:clean-checkpoint:ascend` in `support/results.json` (written b
 
 Upstream example: [`class_weights.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/class_weights.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite class_weights.py |
-
-Evidence: `class-weights:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite class_weights.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |
+| Ascend | Passed | timm class_weights.py: class-frequency weights for the synthetic ImageFolder |
 
-Evidence: `example:class-weights:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `class-weights:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:class-weights:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="sweep"></a>
 
@@ -191,13 +180,26 @@ Evidence: `example:class-weights:ascend` in `support/results.json` (written by `
 
 Upstream example: [`sweep.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/sweep.py)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite sweep.py |
-
-Evidence: `sweep:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Passed | official suite sweep.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
+| Ascend | Passed | timm sweep.py: planned and ran the two-trial lr grid, results.csv written |
 
-Evidence: `example:sweep:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `sweep:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:sweep:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="onnx-export"></a>
+
+## ONNX export
+
+Upstream example: [`onnx_export.py`](https://github.com/huggingface/pytorch-image-models/blob/d90ea08620e684ade06b61bed382bb4f42767b1d/onnx_export.py)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with onnx 1.23 installed: onnx_export.py reaches torch.onnx.TrainingMode in timm/utils/onnx.py and raises AttributeError — jittor-compat does not implement the torch.onnx export surface; onnx_validate.py needs the exported .onnx file and is blocked for the same reason. |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Ran the pinned upstream onnx_export.py on one Ascend 910B3 with the pinned Jittor version, a local ResNet-18 checkpoint, and 32×32 inputs. The script reached torch.onnx.export, raised NotImplementedError, and exited with status 1 before creating an ONNX file. |

@@ -207,8 +207,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：torch.onnx 导出在 jittor torch shim 中明确不受支持（compat/installers/compiler.py 的 onnx_export 直接抛 NotImplementedError）；已补上 torch.onnx.TrainingMode，示例可以走到该显式错误。",
-            "en": "Measured on Ascend 910B3: torch.onnx export is explicitly unsupported by the jittor torch shim (compat/installers/compiler.py onnx_export raises NotImplementedError); torch.onnx.TrainingMode is now present so the example reaches that explicit error."
+            "zh": "固定 Jittor 版本在单张 Ascend 910B3 上运行固定上游的 onnx_export.py，使用本地 ResNet-18 checkpoint 和 32×32 输入。脚本执行到 torch.onnx.export 时抛出 NotImplementedError，退出码为 1，未生成 ONNX 文件。",
+            "en": "Ran the pinned upstream onnx_export.py on one Ascend 910B3 with the pinned Jittor version, a local ResNet-18 checkpoint, and 32×32 inputs. The script reached torch.onnx.export, raised NotImplementedError, and exited with status 1 before creating an ONNX file."
           }
         }
       }
@@ -223,7 +223,13 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:onnx-validate:cpu",
+          "hardware": "Kunpeng-920 (aarch64)",
+          "scope": {
+            "zh": "官方验证脚本处理 8 张合成图像。Jittor CPU 提供数据加载与预处理，ONNX Runtime 1.32 在 CPU 上执行推理。ResNet-18 由同一上游提交的 onnx_export.py 在原生 PyTorch 中导出。合成样本用于验证流程。",
+            "en": "The official validation script processed eight synthetic images. Jittor CPU handled loading and preprocessing, and ONNX Runtime 1.32 ran inference on CPU. Native PyTorch exported ResNet-18 with onnx_export.py at the same upstream commit. The synthetic inputs exercise the workflow."
+          }
         },
         "cuda": {
           "status": "blocked",
@@ -242,8 +248,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：onnxruntime 1.32 已可导入，但本任务要验证由 timm 导出的 ONNX 模型，而 torch.onnx 导出不受支持，无法生成输入模型。",
-            "en": "Measured on Ascend 910B3: onnxruntime 1.32 imports, but this task validates a timm-exported ONNX model and torch.onnx export is unsupported, so no input model can be produced."
+            "zh": "使用原生 PyTorch 从同一上游提交的 onnx_export.py 导出 ResNet-18 后，onnx_validate.py 在 ONNX Runtime 1.32 的 CPU 上跑完 8 张合成图像。本机 ONNX Runtime 1.32 未注册 Ascend 执行提供程序。单独验证了同一个 ONNX 文件的 Ascend 推理。ATC 9.0 使用固定输入 1×3×32×32 转成 OM，AscendCL 在一张 910B3 上对一条合成张量执行前向。与 CPU ONNX Runtime 的 1000 个输出比较，最大绝对差为 9.39e-5，Top-5 顺序一致。随后在固定 Jittor 环境运行同一上游验证脚本，用本地包装器把推理调用交给独立进程中的 AscendCL OM，完成 8 张合成图片。相同预处理输入与 CPU ONNX Runtime 比较，8 张图片的 Top-5 顺序全部一致，logit 最大绝对差为 1.06e-4。随后安装 onnxruntime-cann 1.22.1，改用 NumPy 1.26.4 后可导入。固定 Jittor 与 CANN EP 在同一进程初始化时复现 ACL_ERROR_REPEAT_INITIALIZE。原生 PyTorch 对照达到推理阶段，CANN 9.0 的整图模式在 aclgrphBuildInitialize 失败，逐算子模式在首个 Conv 的 aclopCompileAndExecute 失败。官方脚本仍无法通过这个执行提供程序完成 Ascend 验证。",
+            "en": "Native PyTorch exported ResNet-18 with onnx_export.py at the pinned upstream commit. The official onnx_validate.py processed eight synthetic images with ONNX Runtime 1.32 on CPU. The installed ONNX Runtime 1.32 has no Ascend execution provider. A separate device check used ATC 9.0 to compile the same ONNX file to OM with a fixed 1×3×32×32 input, then ran one synthetic tensor through AscendCL on one 910B3. Against CPU ONNX Runtime, the maximum absolute difference across 1,000 outputs was 9.39e-5 and the top-five order matched. Running the pinned validator through a local wrapper then completed eight synthetic images with pinned Jittor preprocessing and AscendCL OM inference in a separate process. All eight images matched CPU ONNX Runtime in top-five order and the largest absolute logit difference was 1.06e-4. ONNX Runtime CANN 1.22.1 imported with NumPy 1.26.4. Running the official validator with the CANN provider and pinned Jittor in one process reproduced ACL_ERROR_REPEAT_INITIALIZE. A native PyTorch control reached inference with the same provider on CANN 9.0. Graph mode failed in aclgrphBuildInitialize and per-operator mode failed at the first Conv in aclopCompileAndExecute. The official validator remains blocked with this provider setup."
           }
         }
       }

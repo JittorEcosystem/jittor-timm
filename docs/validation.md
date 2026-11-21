@@ -107,7 +107,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 集成提交 10ba0dd8 的原版导出停在 torch.onnx.TrainingMode。框架候选 11836ef17 从 CIFAR-10 全量训练的 ResNet-18 检查点完成原版 CPU 导出、模型检查和前向对照。对相同权重和输入，Jittor 与原生 PyTorch 两份 ONNX 图在三个输入形状上的 logits 最大绝对差为 4.77e-7。作业 195481。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043861677) 后续候选使用官方权重完成默认 MobileNetV3 Large 100 的原版 CPU 导出和 FX 前向验证。与原生 PyTorch 导出对照，三种输入形状的 1,000 类 logits 最大绝对差为 1.30e-6。作业 195642。[默认模型验证](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7044557801) |
-| NVIDIA / CUDA | 阻塞 | 锁定框架缺少 torch.onnx.TrainingMode。框架候选 11836ef17 的定向测试覆盖 RTX 4090 上已热身的卷积模型及动态输入尺寸，导出结果与 ONNX Runtime 对拍通过，后端回退 0 次。原版 timm 导出脚本的证据记录在 CPU 项。作业 195428。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725) |
+| NVIDIA / CUDA | 阻塞 | 锁定框架缺少 torch.onnx.TrainingMode。框架候选 11836ef17 的定向测试覆盖 RTX 4090 上已热身的卷积模型及动态输入尺寸，导出结果与 ONNX Runtime 对拍通过，后端回退 0 次。原版 timm 导出脚本的证据记录在 CPU 项。作业 195428。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7042441725) 框架候选 11836ef17 加 MobileNetV3 导出修复后，原版 timm 脚本使用官方权重在单张 RTX 4090 上完成 MobileNetV3 Large 100 CUDA 前向和动态尺寸 ONNX 导出。两份图分别在 ONNX Runtime 1.27.0 显式 CUDA 执行，CPU 回退禁用。三种输入形状的 1,000 类 logits 最大绝对差为 1.79e-6，Jittor 执行回退 0 次。作业 197005。 [对拍记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7059485923) [框架候选](https://github.com/Jittor/jittor/pull/18232) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：torch.onnx 导出在 jittor torch shim 中明确不受支持（compat/installers/compiler.py 的 onnx_export 直接抛 NotImplementedError）；已补上 torch.onnx.TrainingMode，示例可以走到该显式错误。 |
 

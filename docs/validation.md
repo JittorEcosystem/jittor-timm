@@ -32,7 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 train.py 在 Jittor 10ba0dd82 和一张 RTX 4090 上完成 CIFAR-10 一轮，1,000 批覆盖 50,000 张训练图像，保存的 122 个模型张量均为有限值。使用 JT_NO_FUSE=1，后端回退为 0。作业 195480。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043455556) |
+| NVIDIA / CUDA | 阻塞 | 原版 train.py 在 Jittor 10ba0dd82 和一张 RTX 4090 上完成 CIFAR-10 一轮，1,000 批覆盖 50,000 张训练图像，保存的 122 个模型张量均为有限值。使用 JT_NO_FUSE=1，后端回退为 0。作业 195480。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043455556) 在精确锁定版上原入口导入即缺 torch.fx.Tracer。作业 196595、196597。 [精确锁定复现](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7056599527) FX 与 Sequential 补丁解决导入，进入 ColorJitter 后 torch.empty(1).uniform_ 触发 requires-grad leaf 错误。原生 Torch 完成原配置 50,000 张图的全部 1,000 次更新，重载评估全部 10,000 张图，Top-1 37.86%、Top-5 89.25%。补充 factory 梯度修复的候选在复验。作业 196604、196614、196615。 [对照与复现](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7056666577) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm train.py: one epoch of resnet18 on a 2-class 64x64 ImageFolder, checkpoint written |
 
@@ -47,7 +47,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 validate.py 在 Jittor 10ba0dd82 和一张 RTX 4090 上重载上述 ResNet-18 检查点，157 批覆盖 CIFAR-10 全部 10,000 张验证图像。Top-1 为 39.89%，Top-5 为 89.24%，后端回退为 0。作业 195480。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043455556) |
+| NVIDIA / CUDA | 阻塞 | 原版 validate.py 在 Jittor 10ba0dd82 和一张 RTX 4090 上重载上述 ResNet-18 检查点，157 批覆盖 CIFAR-10 全部 10,000 张验证图像。Top-1 为 39.89%，Top-5 为 89.24%，后端回退为 0。作业 195480。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7043455556) 在精确锁定版上原入口导入即缺 torch.fx.Tracer。作业 196595、196597。 [精确锁定复现](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7056599527) FX 与 Sequential 补丁候选使用同一 ResNet-18 checkpoint 评完 10,000 张图，Top-1 39.89%、Top-5 89.24%，CUDA 回退 0 次。作业 196604。 [补丁复验](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7056645278) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm validate.py: official validation loop on the trained checkpoint |
 
@@ -62,7 +62,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor 10ba0dd82 与原生 PyTorch 在 RTX 4090 上使用原版 inference.py 和同一 ResNet-18 检查点，为 CIFAR-10 全部 10,000 张测试图输出 10 类 logits。原版默认运行的 Top-1 预测全部一致。统一前向精度为 IEEE FP32 后，两侧预处理张量逐字节一致，100,000 个 logits 最大差 4.53e-6，Jittor 回退 0 次。作业 195667、195676。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045060834) |
+| NVIDIA / CUDA | 阻塞 | Jittor 10ba0dd82 与原生 PyTorch 在 RTX 4090 上使用原版 inference.py 和同一 ResNet-18 检查点，为 CIFAR-10 全部 10,000 张测试图输出 10 类 logits。原版默认运行的 Top-1 预测全部一致。统一前向精度为 IEEE FP32 后，两侧预处理张量逐字节一致，100,000 个 logits 最大差 4.53e-6，Jittor 回退 0 次。作业 195667、195676。 [验证记录](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7045060834) 在精确锁定版上原入口导入即缺 torch.fx.Tracer。作业 196595、196597。 [精确锁定复现](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7056599527) FX 与 Sequential 补丁候选按原脚本默认精度复验同一 checkpoint，10,000 个 top-1 类别中的 9,999 个与原生一致。匹配 IEEE FP32 后预处理输入逐字节一致，10,000 个类别全部匹配，100,000 个 logits 的最大绝对差 4.53e-6，CUDA 回退 0 次。作业 196604、196616。 [精度复验](https://github.com/JittorEcosystem/jittor-timm/pull/23#issuecomment-7056666577) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | timm inference.py: per-image predictions on the validation folder |
 
